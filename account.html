@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>/DRAPEÉ – Account Settings</title>
+   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+   <link rel="stylesheet" href="style.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ── PAGE WRAPPER ── */
+    .page-wrapper {
+      flex: 1;
+      padding: 40px 40px 60px;
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ── ACCOUNT BOX ── */
+    .account-box {
+      background: #fff;
+      border: 1px solid #e0dbd2;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    /* Box header */
+    .account-box-header {
+      padding: 24px 32px 0;
+      border-bottom: 1px solid #e0dbd2;
+    }
+    .account-box-header h1 {
+      font-size: 20px;
+      font-weight: normal;
+      letter-spacing: 0.02em;
+      margin-bottom: 20px;
+      color: #1a1a1a;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 10px 20px 10px 0;
+      margin-right: 24px;
+      font-size: 13px;
+      font-family: 'Georgia', serif;
+      cursor: pointer;
+      color: #888;
+      letter-spacing: 0.02em;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .tab-btn.active {
+      color: #1a2b4a;
+      border-bottom: 2px solid #6b4c2a;
+    }
+    .tab-btn:hover { color: #1a1a1a; }
+
+    /* Tab panels */
+    .tab-panel { display: none; padding: 32px; }
+    .tab-panel.active { display: block; }
+
+    /* Section title */
+    .section-title {
+      font-size: 16px;
+      font-weight: normal;
+      color: #1a2b4a;
+      margin-bottom: 6px;
+    }
+    .section-desc {
+      font-size: 12px;
+      color: #888;
+      font-family: Arial, sans-serif;
+      margin-bottom: 24px;
+    }
+    .section-desc a { color: #1a2b4a; text-decoration: underline; }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid #e0dbd2;
+      margin: 28px 0;
+    }
+
+    /* Subsection */
+    .subsection-title {
+      font-size: 14px;
+      font-weight: normal;
+      color: #1a2b4a;
+      margin-bottom: 4px;
+    }
+    .subsection-desc {
+      font-size: 12px;
+      color: #888;
+      font-family: Arial, sans-serif;
+      margin-bottom: 20px;
+    }
+    .subsection-desc a { color: #1a2b4a; text-decoration: underline; }
+
+    /* Form grid */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-row.single { grid-template-columns: 1fr; max-width: 50%; }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-size: 12px;
+      color: #555;
+      font-family: Arial, sans-serif;
+      letter-spacing: 0.02em;
+    }
+    .form-group input {
+      border: 1px solid #ccc;
+      border-radius: 2px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: 'Georgia', serif;
+      color: #1a1a1a;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus { border-color: #6b4c2a; }
+
+    /* Action buttons */
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .btn-discard {
+      background: #fff;
+      color: #1a1a1a;
+      border: 1px solid #ccc;
+      padding: 9px 20px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      font-family: 'Georgia', serif;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    .btn-discard:hover { background: #f5f2ee; }
+    .btn-update {
+      background: #6b4c2a;
+      color: #fff;
+      border: none;
+      padding: 9px 20px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      font-family: 'Georgia', serif;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+    .btn-update:hover { background: #4e3720; }
+
+    /* Login info */
+    .login-field { margin-bottom: 18px; }
+    .login-field-label {
+      font-size: 12px;
+      color: #1a2b4a;
+      font-family: Arial, sans-serif;
+      margin-bottom: 2px;
+    }
+    .login-field-value {
+      font-size: 13px;
+      color: #1a2b4a;
+      margin-bottom: 3px;
+    }
+    .login-field-note {
+      font-size: 11px;
+      color: #aaa;
+      font-family: Arial, sans-serif;
+    }
+    .login-field-note a { color: #1a2b4a; text-decoration: underline; }
+    .password-dots { letter-spacing: 3px; font-size: 16px; color: #1a1a1a; }
+
+    /* ── MY ADDRESSES TAB ── */
+    .address-card {
+      border: 1px solid #e0dbd2;
+      border-radius: 4px;
+      padding: 20px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .address-card-label {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #888;
+      font-family: Arial, sans-serif;
+      margin-bottom: 8px;
+    }
+    .address-card-name {
+      font-size: 14px;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+    .address-card-detail {
+      font-size: 12px;
+      color: #555;
+      font-family: Arial, sans-serif;
+      line-height: 1.8;
+    }
+    .address-card-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .address-card-actions button {
+      background: none;
+      border: none;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: Arial, sans-serif;
+      text-decoration: underline;
+      color: #1a2b4a;
+    }
+    .address-card-actions button:hover { color: #000; }
+    .address-card-actions .del-btn { color: #8b3a3a; }
+
+    .btn-add-address {
+      background: none;
+      border: 1px solid #1a2b4a;
+      color: #1a2b4a;
+      padding: 10px 20px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      font-family: 'Georgia', serif;
+      cursor: pointer;
+      border-radius: 2px;
+      margin-top: 4px;
+    }
+    .btn-add-address:hover { background: #f0f2f5; }
+
+    /* Success toast */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #2b4a1a;
+      color: #f0f8e8;
+      padding: 12px 20px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: Arial, sans-serif;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 999;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .nav-account-logged-in {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+    }
+    .nav-account-name {
+      color: #1a2b4a;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-account-name:hover { text-decoration: underline; }
+    .nav-logout-btn {
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 11px;
+      font-family: Arial, sans-serif;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 0;
+    }
+    .nav-logout-btn:hover { color: #1a1a1a; }
+
+    .address-empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: #888;
+    }
+    .address-empty p { font-size: 13px; margin-bottom: 16px; }
+ .address-card-default-badge {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #4e7a3a;
+      border: 1px solid #4e7a3a;
+      border-radius: 2px;
+      padding: 1px 6px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+ 
+    /* ── ADD ADDRESS MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 26, 26, 0.45);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 4px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px 32px;
+    }
+    .modal-title {
+      font-size: 17px;
+      color: #1a2b4a;
+      margin-bottom: 20px;
+    }
+    .form-row.three { grid-template-columns: 1fr 1fr 1fr; }
+    .form-group select {
+      border: 1px solid #ccc;
+      border-radius: 2px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: 'Georgia', serif;
+      color: #1a1a1a;
+      background: #fff;
+      outline: none;
+    }
+    .form-group select:focus { border-color: #6b4c2a; }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0 20px;
+      font-size: 12px;
+      font-family: Arial, sans-serif;
+      color: #555;
+    }
+    .checkbox-row input { width: 14px; height: 14px; }
+    .field-error {
+      color: #8b3a3a;
+      font-size: 11px;
+      font-family: Arial, sans-serif;
+      margin-top: -10px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .field-error.show { display: block; }
+
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-icons">
+     <a href="https://www.instagram.com/drapee.hijab" target="_blank">
+       <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-instagram " viewBox="0 0 18 18">
+      <path fill="currentColor" d="M8.77 1.58c2.34 0 2.62.01 3.54.05.86.04 1.32.18 1.63.3.41.17.7.35 1.01.66.3.3.5.6.65 1 .12.32.27.78.3 1.64.05.92.06 1.2.06 3.54s-.01 2.62-.05 3.54a4.79 4.79 0 01-.3 1.63c-.17.41-.35.7-.66 1.01-.3.3-.6.5-1.01.66-.31.12-.77.26-1.63.3-.92.04-1.2.05-3.54.05s-2.62 0-3.55-.05a4.79 4.79 0 01-1.62-.3c-.42-.16-.7-.35-1.01-.66-.31-.3-.5-.6-.66-1a4.87 4.87 0 01-.3-1.64c-.04-.92-.05-1.2-.05-3.54s0-2.62.05-3.54c.04-.86.18-1.32.3-1.63.16-.41.35-.7.66-1.01.3-.3.6-.5 1-.65.32-.12.78-.27 1.63-.3.93-.05 1.2-.06 3.55-.06zm0-1.58C6.39 0 6.09.01 5.15.05c-.93.04-1.57.2-2.13.4-.57.23-1.06.54-1.55 1.02C1 1.96.7 2.45.46 3.02c-.22.56-.37 1.2-.4 2.13C0 6.1 0 6.4 0 8.77s.01 2.68.05 3.61c.04.94.2 1.57.4 2.13.23.58.54 1.07 1.02 1.56.49.48.98.78 1.55 1.01.56.22 1.2.37 2.13.4.94.05 1.24.06 3.62.06 2.39 0 2.68-.01 3.62-.05.93-.04 1.57-.2 2.13-.41a4.27 4.27 0 001.55-1.01c.49-.49.79-.98 1.01-1.56.22-.55.37-1.19.41-2.13.04-.93.05-1.23.05-3.61 0-2.39 0-2.68-.05-3.62a6.47 6.47 0 00-.4-2.13 4.27 4.27 0 00-1.02-1.55A4.35 4.35 0 0014.52.46a6.43 6.43 0 00-2.13-.41A69 69 0 008.77 0z">
+      </path>
+      <path fill="currentColor" d="M8.8 4a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.43a2.92 2.92 0 110-5.85 2.92 2.92 0 010 5.85zM13.43 5a1.05 1.05 0 100-2.1 1.05 1.05 0 000 2.1z">
+      </path>
+      </svg>
+      </a>
+      <a href="https://www.tiktok.com/@drapee.hijab/" target="_blank">
+      <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-tiktok " width="16" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8.02 0H11s-.17 3.82 4.13 4.1v2.95s-2.3.14-4.13-1.26l.03 6.1a5.52 5.52 0 11-5.51-5.52h.77V9.4a2.5 2.5 0 101.76 2.4L8.02 0z" fill="currentColor">
+      </path>
+      </svg>
+      </a>
+      <a href="mailto:drapeehijab@gmail.com">
+      <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M3.75 5.25L3 6V18L3.75 18.75H20.25L21 18V6L20.25 5.25H3.75ZM4.5 7.6955V17.25H19.5V7.69525L11.9999 14.5136L4.5 7.6955ZM18.3099 6.75H5.68986L11.9999 12.4864L18.3099 6.75Z" fill="#080341"/>
+      </svg>
+      </a>
+
+    </div>
+    <div class="topbar-center">Shipping In Malaysia</div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+     <div class="nav-left">
+      <a href="index.html">Home</a>
+      <a href="hijab_catalog.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-center">
+      <a href="index.html" class="nav-brand-wrap">
+        <img src="images/drapee-lockup.png" alt="DRAPEÉ" class="nav-brand-logo">
+      </a>
+      <div class="nav-tagline">Handmade Designer Drape</div>
+    </div>
+    <div class="nav-right">
+      <span id="navAuthSlot"></span>
+
+      <a href="guest_checkout.html">
+      <button class="icon-btn cart-icon" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge">0</span>
+      </button>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Page -->
+  <div class="page-wrapper">
+    <div class="account-box">
+
+      <!-- Header + Tabs -->
+      <div class="account-box-header">
+        <h1>Account Settings</h1>
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('account', this)">My Account</button>
+          <button class="tab-btn" onclick="switchTab('addresses', this)">My Addresses</button>
+        </div>
+      </div>
+
+      <!-- ── TAB: MY ACCOUNT ── -->
+      <div class="tab-panel active" id="tab-account">
+
+        <h2 class="section-title">Account</h2>
+        <p class="section-desc">View and edit your personal info below.</p>
+
+        <hr class="section-divider" />
+
+        <!-- Personal Info -->
+        <h3 class="subsection-title">Personal info</h3>
+        <p class="subsection-desc">Update your personal <a href="#">information</a>.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First name</label>
+            <input type="text" id="firstName"/>
+          </div>
+          <div class="form-group">
+            <label>Last name</label>
+            <input type="text" id="lastName"/>
+          </div>
+        </div>
+
+        <div class="form-row single">
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="phone" placeholder="" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-discard" onclick="discardPersonal()">Discard</button>
+          <button class="btn-update" onclick="updatePersonal()">Update Info</button>
+        </div>
+
+        <hr class="section-divider" />
+
+        <h3 class="subsection-title">Log out</h3>
+        <p class="subsection-desc">Sign out of your DRAPEÉ account on this device.</p>
+        <button class="btn-discard" onclick="drapeeLogout()">Log Out</button>
+
+      </div>
+
+      <!-- ── TAB: MY ADDRESSES ── -->
+      <div class="tab-panel" id="tab-addresses">
+
+        <h2 class="section-title">My Addresses</h2>
+        <p class="section-desc">Manage your saved delivery addresses.</p>
+
+        <hr class="section-divider" />
+
+        <div id="addressList"></div>
+
+        <button class="btn-add-address" onclick="openAddressModal()">+ Add Address</button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+    <!-- ADD ADDRESS MODAL -->
+  <div class="modal-overlay" id="addressModal">
+    <div class="modal-box">
+      <h3 class="modal-title">Add New Address</h3>
+ 
+      <div class="form-row">
+        <div class="form-group">
+          <label>Label</label>
+          <select id="addrLabel">
+            <option value="Home">Home</option>
+            <option value="Office">Office</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Full name</label>
+          <input type="text" id="addrFullName" />
+        </div>
+      </div>
+ 
+      <div class="form-row single">
+        <div class="form-group">
+          <label>Phone number</label>
+          <input type="tel" id="addrPhone" />
+        </div>
+      </div>
+ 
+      <div class="form-row single">
+        <div class="form-group">
+          <label>Address line 1</label>
+          <input type="text" id="addrLine1" placeholder="House no., street name" />
+        </div>
+      </div>
+      <div class="form-row single">
+        <div class="form-group">
+          <label>Address line 2 (optional)</label>
+          <input type="text" id="addrLine2" placeholder="Unit, floor, landmark" />
+        </div>
+      </div>
+ 
+      <div class="form-row three">
+        <div class="form-group">
+          <label>City</label>
+          <input type="text" id="addrCity" />
+        </div>
+        <div class="form-group">
+          <label>Postcode</label>
+          <input type="text" id="addrPostcode" inputmode="numeric" />
+        </div>
+        <div class="form-group">
+          <label>State</label>
+          <select id="addrState">
+            <option value="">Select</option>
+            <option>Johor</option>
+            <option>Kedah</option>
+            <option>Kelantan</option>
+            <option>Melaka</option>
+            <option>Negeri Sembilan</option>
+            <option>Pahang</option>
+            <option>Perak</option>
+            <option>Perlis</option>
+            <option>Pulau Pinang</option>
+            <option>Sabah</option>
+            <option>Sarawak</option>
+            <option>Selangor</option>
+            <option>Terengganu</option>
+            <option>W.P. Kuala Lumpur</option>
+            <option>W.P. Labuan</option>
+            <option>W.P. Putrajaya</option>
+          </select>
+        </div>
+      </div>
+ 
+      <p class="field-error" id="addrError">Please fill in all required fields.</p>
+ 
+      <label class="checkbox-row">
+        <input type="checkbox" id="addrIsDefault" />
+        Set as default address
+      </label>
+ 
+      <div class="form-actions">
+        <button class="btn-discard" onclick="closeAddressModal()">Cancel</button>
+        <button class="btn-update" onclick="saveNewAddress()">Save Address</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // Require login to view this page
+    const currentSession = drapeeGetSession();
+    if (!currentSession) {
+      window.location.href = 'login.html';
+    }
+  </script>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    let origFirst = '';
+    let origLast = '';
+    let origPhone = '';
+
+    function loadProfile() {
+      const session = drapeeGetSession();
+      if (!session) return;
+      origFirst = session.firstName || '';
+      origLast = session.lastName || '';
+      origPhone = session.phone || '';
+      document.getElementById('firstName').value = origFirst;
+      document.getElementById('lastName').value = origLast;
+      document.getElementById('phone').value = origPhone;
+    }
+    loadProfile();
+
+    function discardPersonal() {
+      document.getElementById('firstName').value = origFirst;
+      document.getElementById('lastName').value  = origLast;
+      document.getElementById('phone').value     = origPhone;
+      showToast('Changes discarded.');
+    }
+
+    function updatePersonal() {
+      const firstName = document.getElementById('firstName').value.trim();
+      const lastName = document.getElementById('lastName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      drapeeUpdateProfile(firstName, lastName, phone);
+      origFirst = firstName;
+      origLast = lastName;
+      origPhone = phone;
+
+      drapeeRenderAuthNav();
+      showToast('Personal info updated successfully!');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+   /* ── ADDRESSES ── */
+ 
+    function renderAddresses() {
+      const container = document.getElementById('addressList');
+      const addresses = drapeeGetAddresses();
+ 
+      if (addresses.length === 0) {
+        container.innerHTML = `
+          <div class="address-empty">
+            <p>No addresses saved yet.</p>
+          </div>
+        `;
+        return;
+      }
+ 
+      container.innerHTML = addresses.map(addr => `
+        <div class="address-card">
+          <div class="address-card-label">
+            ${addr.label}
+            ${addr.isDefault ? '<span class="address-card-default-badge">Default</span>' : ''}
+          </div>
+          <div class="address-card-name">${addr.fullName}</div>
+          <div class="address-card-detail">
+            ${addr.line1}${addr.line2 ? ', ' + addr.line2 : ''}<br/>
+            ${addr.postcode} ${addr.city}, ${addr.state}<br/>
+            ${addr.phone}
+          </div>
+          <div class="address-card-actions">
+            <button class="del-btn" onclick="removeAddress('${addr.id}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+ 
+    function openAddressModal() {
+      document.getElementById('addrLabel').value = 'Home';
+      document.getElementById('addrFullName').value = '';
+      document.getElementById('addrPhone').value = '';
+      document.getElementById('addrLine1').value = '';
+      document.getElementById('addrLine2').value = '';
+      document.getElementById('addrCity').value = '';
+      document.getElementById('addrPostcode').value = '';
+      document.getElementById('addrState').value = '';
+      document.getElementById('addrIsDefault').checked = false;
+      document.getElementById('addrError').classList.remove('show');
+      document.getElementById('addressModal').classList.add('show');
+    }
+ 
+    function closeAddressModal() {
+      document.getElementById('addressModal').classList.remove('show');
+    }
+ 
+    function saveNewAddress() {
+      const fullName = document.getElementById('addrFullName').value.trim();
+      const phone    = document.getElementById('addrPhone').value.trim();
+      const line1    = document.getElementById('addrLine1').value.trim();
+      const city     = document.getElementById('addrCity').value.trim();
+      const postcode = document.getElementById('addrPostcode').value.trim();
+      const state    = document.getElementById('addrState').value;
+ 
+      if (!fullName || !phone || !line1 || !city || !postcode || !state) {
+        document.getElementById('addrError').classList.add('show');
+        return;
+      }
+      document.getElementById('addrError').classList.remove('show');
+ 
+      const result = drapeeAddAddress({
+        label: document.getElementById('addrLabel').value,
+        fullName,
+        phone,
+        line1,
+        line2: document.getElementById('addrLine2').value.trim(),
+        city,
+        postcode,
+        state,
+        isDefault: document.getElementById('addrIsDefault').checked
+      });
+ 
+      if (result.ok) {
+        closeAddressModal();
+        renderAddresses();
+        showToast('Address added successfully!');
+      } else {
+        showToast(result.message || 'Could not save address.');
+      }
+    }
+ 
+    function removeAddress(id) {
+      drapeeDeleteAddress(id);
+      renderAddresses();
+      showToast('Address removed.');
+    }
+ 
+    // Close modal when clicking the dark overlay (outside the box)
+    document.getElementById('addressModal').addEventListener('click', function (e) {
+      if (e.target === this) closeAddressModal();
+    });
+ 
+    renderAddresses();
+  </script>
+</body>
+</html>

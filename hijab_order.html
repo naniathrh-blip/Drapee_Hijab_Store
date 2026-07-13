@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>/DRAPEÉ - Hijab Order</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Helvetica Neue', Arial, sans-serif; }
+        body { background-color: #f8f1ea; color: #121212; padding-bottom: 40px; overflow-x: hidden; }
+
+       /* 1. MASTER CONTAINER LAYOUT MESH (Changed align-items to stretch) */
+.order-container {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    align-items: stretch; /* Forces equal floor alignment heights across columns 1 & 2 */
+}
+
+/* KEMASKINI PENUH: MEMAKSA KEDUA-DUA KOTAK GAMBAR SAMA TINGGI & SAMA LEBAR */
+.column-model-holder, 
+.column-flat-holder {
+    width: 100%;
+    
+    /* MENGUNCI NISBAH KOTAK YANG SAMA (4:5) SEPERTI VIDEO */
+    aspect-ratio: 4 / 5; 
+    
+    /* Menghadkan ketinggian maksimum yang seimbang pada skrin komputer */
+    max-height: 500px; 
+    
+    background-color: #f7f7f7;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* MEMAKSA FAIL IMEJ MEMENUHI RUANG KOTAK SECARA SEMPURNA */
+.column-model-holder img, 
+.column-flat-holder img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    
+    /* 'cover' memastikan visual imej dipotong secara automatik 
+       supaya memenuhi seluruh kotak tanpa ada ruang kosong di tepi */
+    object-fit: cover; 
+}
+
+/* FORCES THE VIDEO ROW TO SIT PERFECTLY BELOW THE TWO IMAGES */
+.bottom-video-row {
+    grid-column: 1 / span 2; /* Spans exactly across column 1 and column 2 widths */
+    width: 100%;
+    margin-top: -15px; /* Magnet effect pulls the video wrapper flush up to the images */
+    display: flex;
+    justify-content: center;
+}
+
+/* VIDEO WRAPPER AND LENGTH ADJUSTMENT */
+.video-wrapper {
+    width: 50%; /* Matches the exact total combined width of the images above it */
+    height: 500px; /* INCREASE THIS VALUE to make the video height vertically longer */
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+    display: flex;
+}
+
+.video-wrapper video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    
+    /* MUST REMAIN 'cover' so that any Shawl or Bawal video clip 
+       automatically fills up the entire box boundary cleanly */
+    object-fit: cover; 
+}
+
+
+
+/* 5. KEEP DETAILED ORDER PANEL STATIONED FIXED ON THE RIGHT */
+.column-details {
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    height: max-content;
+}
+
+/* Full-Screen Dim Lightbox Backdrop Overlay Setup */
+.lightbox-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(8px); /* Premium soft-blur background */
+    z-index: 100000; /* Forces overlay completely above headers and ticker bars */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Toggled open utility status state */
+.lightbox-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #ffffff;
+    font-size: 40px;
+    font-weight: 300;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s ease;
+}
+.lightbox-close:hover {
+    transform: scale(1.1);
+}
+
+/* Scaling constraints context rules for large screens image rendering */
+.lightbox-media-container {
+    max-width: 90%;
+    max-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-media-container img,
+.lightbox-media-container video {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    border-radius: 2px;
+}
+
+/* Add hand pointer icon to media elements indicating they are interactive click targets */
+#order-model-img, 
+#order-flat-img, 
+#order-video-node {
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+#order-model-img:hover, 
+#order-flat-img:hover, 
+#order-video-node:hover {
+    opacity: 0.95;
+}
+
+/* Right Side Metadata Layout Framework Controls */
+.column-details {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    background-color: #ffffff;
+    color: #555555;
+}
+
+.product-series-meta {
+    font-size: 11px;
+    color: #999999;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+/* Page Control Rules */
+.nav-control-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.btn-nav-control {
+    background: transparent;
+    border: 1px solid #e0e0e0;
+    color: #444444;
+    padding: 5px 12px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.btn-nav-control:hover {
+    background-color: #fcfcfc;
+}
+
+/* Document Typography Details */
+.product-main-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333333;
+    line-height: 1.3;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+/* Base Variable Pricing Row Nodes */
+.price-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.price-current {
+    font-size: 20px;
+    color: #d92222;
+    font-weight: bold;
+}
+
+.price-old {
+    font-size: 14px;
+    text-decoration: line-through;
+    color: #999999;
+}
+
+.badge-saved-tag {
+    background-color: #d92222;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 8px;
+    letter-spacing: 0.5px;
+}
+
+/* Sale Status Strip Element */
+.sale-strip-ribbon {
+    color: #ffffff;
+    background-color: #f17373;
+    width: fit-content;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.reference-number-row {
+    font-size: 13px;
+    color: #444444;
+    margin-bottom: 25px;
+}
+
+/* Grid Quantity Element Constraints Layout Nodes */
+.quantity-picker-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dddddd;
+    width: fit-content;
+    margin-bottom: 25px;
+}
+
+.qty-adjust {
+    background: transparent;
+    border: none;
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    cursor: pointer;
+    color: #888888;
+}
+
+#qty-input-value {
+    width: 40px;
+    height: 32px;
+    text-align: center;
+    border: none;
+    border-left: 1px solid #dddddd;
+    border-right: 1px solid #dddddd;
+    font-size: 14px;
+    color: #333333;
+}
+
+.shipping-rate-trigger {
+    font-size: 13px;
+    color: #333333;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+/* Add To Bag Primary Push Button Element */
+.btn-add-bag {
+    width: 100%;
+    background-color: #000000;
+    color: #ffffff;
+    border: 1px solid #000000;
+    padding: 15px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.btn-add-bag:hover {
+    background-color: #222222;
+}
+
+/* Review Ratings Elements Layout Properties */
+.rating-stars-row {
+    font-size: 13px;
+    color: #888888;
+    margin-bottom: 30px;
+}
+
+/* Structural Accordion Mechanics */
+.product-info-accordions {
+    border-top: 1px solid #e0e0e0;
+    margin-top: 10px;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.accordion-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: none;
+    border: none;
+    padding: 16px 0;
+    font-size: 13px;
+    font-weight: bold;
+    color: #333333;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+}
+
+.accordion-content {
+    font-size: 13px;
+    color: #555555;
+    line-height: 1.7;
+    padding-bottom: 20px;
+}
+
+.product-sub-heading-type {
+    font-weight: bold;
+    color: #333333;
+    margin-bottom: 12px;
+}
+
+.specs-list-group {
+    margin-bottom: 15px;
+}
+
+.disclaimer-text-block {
+    font-size: 12px;
+    color: #666666;
+    line-height: 1.6;
+    border-top: 1px dashed #e0e0e0;
+    padding-top: 12px;
+}
+/* ======================================================== */
+/* 100% REKA BENTUK SEBIJIK MODAL TOP HIJAB (BAGIAN STYLE)   */
+/* ======================================================== */
+.bag-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Efek malap skrin belakang */
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease-in-out;
+}
+
+/* Apabila butang ADD TO BAG ditekan */
+.bag-modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Kotak Putih Tengah (Saiz & Bayang Tepat Mengikut Gambar) */
+.bag-modal-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 530px; 
+    padding: 35px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    position: relative;
+    border-radius: 0px !important; /* Memastikan bucu petak tajam klasik */
+}
+
+/* Tulisan Status Atas (Warna Abu-Abu Lembut Halus) */
+.bag-modal-status-title {
+    font-size: 12px;
+    font-weight: 400;
+    color: #777777;
+    text-align: center;
+    margin-bottom: 25px;
+    letter-spacing: 0.5px;
+}
+
+/* Grid Dua Lajur Dalam Modal */
+.bag-modal-content-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1.85fr;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Kotak Gambar Sebelah Kiri (Ada Ikon Beg Halus di Penjuru) */
+.bag-modal-image-box {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-color: #f7f7f7;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Ikon Beg Belanja di Penjuru Kiri Gambar Menggunakan CSS Tulen */
+.bag-modal-image-box::before {
+    content: "👜"; 
+    position: absolute;
+    top: 8px; left: 8px;
+    font-size: 14px;
+    z-index: 10;
+    opacity: 0.7;
+}
+
+.bag-modal-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bag-modal-info-box {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Nama Produk (Warna Kelabu Gelap, Huruf Besar) */
+.bag-modal-product-name {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #444444;
+    line-height: 1.5;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+}
+
+/* Barisan Harga (Harga Baru Merah Bold, Harga Lama Kelabu Nipis) */
+.bag-modal-price-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+.bag-modal-price-current { 
+    font-size: 14.5px; 
+    color: #d92222; 
+    font-weight: 700; 
+}
+.bag-modal-price-original { 
+    font-size: 11px; 
+    text-decoration: line-through; 
+    color: #999999; 
+    font-weight: 400;
+}
+
+/* Susunan Butang Bertingkat (Checkout Atas, Continue Bawah) */
+.bag-modal-action-buttons { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 8px; 
+}
+
+.btn-bag-modal { 
+    width: 100%; 
+    padding: 11px; 
+    font-size: 11px; 
+    text-align: center; 
+    cursor: pointer; 
+    border-radius: 0px !important; /* Paksa bucu petak tajam */
+    letter-spacing: 0.5px; 
+    font-weight: 500;
+}
+
+/* Butang Checkout (Putih Bersih, Bingkai Garisan Kelabu Halus) */
+.btn-checkout-action { 
+    background-color: #ffffff; 
+    color: #222222; 
+    border: 1px solid #dcdcdc; 
+}
+.btn-checkout-action:hover { 
+    border-color: #121212; 
+}
+
+/* Butang Continue Shopping (Hitam Legam) */
+.btn-continue-action { 
+    background-color: #000000; 
+    color: #ffffff; 
+    border: 1px solid #000000; 
+}
+.btn-continue-action:hover { 
+    background-color: #1a1a1a;
+}
+
+
+
+        .product-main-title { font-size: 28px; font-weight: 400; margin-bottom: 12px; letter-spacing: 0.5px; text-transform: uppercase; }
+        
+        .price-row { margin-bottom: 12px; display: flex; align-items: center; }
+        .price-old { font-size: 15px; text-decoration: line-through; color: #707070; margin-right: 12px; }
+        .price-current { font-size: 20px; color: #d93838; font-weight: bold; }
+        .badge-sale-tag { background: #fcebeb; color: #d93838; font-size: 11px; font-weight: bold; padding: 3px 8px; margin-left: 10px; text-transform: uppercase; border-radius: 2px; }
+        
+        .installment-notice { font-size: 13px; color: #333333; margin-bottom: 8px; display: flex; align-items: center; gap: 4px; }
+        .installment-notice strong { font-weight: bold; }
+        .tax-notice { font-size: 12px; color: #707070; margin-bottom: 20px; }
+        .color-label-row { font-size: 13px; margin-bottom: 25px; letter-spacing: 0.5px; text-transform: uppercase; }
+        
+        /* Bundle Incentive Cards */
+        .bundle-promo-strip { background-color: #000000; color: #ffffff; text-align: center; padding: 12px; font-size: 13px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 1px; }
+        .bundle-incentive-card { display: flex; justify-content: space-between; align-items: center; border: 1px solid #121212; padding: 16px; margin-bottom: 20px; background-color: #ffffff; }
+        .incentive-left { display: flex; align-items: center; gap: 12px; }
+        .incentive-left input[type="radio"] { accent-color: #000000; width: 16px; height: 16px; cursor: pointer; }
+        .incentive-details label { font-size: 13px; color: #121212; cursor: pointer; }
+        .incentive-details a { color: #121212; text-decoration: underline; font-weight: 500; }
+        .incentive-price { font-size: 14px; font-weight: bold; }
+        
+        /* Free Shipping Tracker Bar */
+        .free-shipping-meter { background-color: #f9f9f9; padding: 16px; border: 1px solid #eeeeee; margin: 15px 0; font-size: 11px; font-weight: bold; letter-spacing: 0.5px; }
+        .meter-bg { background-color: #e0e0e0; height: 5px; border-radius: 10px; margin-top: 10px; overflow: hidden; }
+        .meter-fill { background-color: #000000; width: 35%; height: 100%; }
+        .stock-scarcity-alert { color: #b05d5d; font-size: 12px; font-weight: bold; text-align: center; margin-bottom: 25px; letter-spacing: 0.5px; text-transform: uppercase; }
+        
+        /* Interactive Purchasing Blocks */
+        .action-block { display: flex; flex-direction: column; gap: 12px; margin-bottom: 35px; }
+        .btn-order-page { width: 100%; padding: 16px; font-size: 13px; font-weight: bold; text-transform: uppercase; border: 1px solid #121212; cursor: pointer; letter-spacing: 1.5px; transition: background 0.2s ease; }
+        .btn-add-cart { background-color: transparent; color: #121212; }
+        .btn-add-cart:hover { background-color: #f7f7f7; }
+        
+        .paypal-container { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .btn-paypal-checkout { background-color: #ffc439; border-color: #ffc439; color: #003087; display: flex; justify-content: center; align-items: center; }
+        .btn-paypal-checkout span { font-style: italic; font-weight: 900; margin-left: 4px; }
+        .more-payment-options { font-size: 12px; color: #707070; text-decoration: underline; background: none; border: none; cursor: pointer; }
+        
+        /* Collapsible Accordions System */
+        .product-info-accordions { border-top: 1px solid #eeeeee; margin-top: 20px; }
+        .accordion-item { border-bottom: 1px solid #eeeeee; }
+        .accordion-header { width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: none; padding: 15px 0; font-size: 13px; font-weight: bold; letter-spacing: 0.5px; cursor: pointer; text-transform: uppercase; text-align: left; color: #121212; }
+        .accordion-content { font-size: 13px; color: #555555; line-height: 1.7; padding-bottom: 15px; display: none; }
+        .product-series-type { font-weight: bold; margin-bottom: 8px; color: #121212; }
+        .accordion-content ul { padding-left: 20px; margin-top: 5px; }
+        
+        /* Bottom Endless Scrolling Marquee Banner Component */
+        .marquee-footer { background-color: #fcf6f2; border-top: 1px solid #eae1da; border-bottom: 1px solid #eae1da; padding: 15px 0; overflow: hidden; position: relative; width: 100%; display: flex; margin-top: 40px; }
+        .marquee-track { display: flex; width: max-content; animation: scrollMarquee 25s linear infinite; }
+        .marquee-item { font-size: 11px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #4a4a4a; padding: 0 40px; white-space: nowrap; display: flex; align-items: center; }
+        @keyframes scrollMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* Tablet and Mobile Optimization viewports */
+        @media (max-width: 1024px) {
+            .order-container { grid-template-columns: 1fr 1fr; gap: 30px; }
+            .column-details { grid-column: span 2; }
+        }
+        @media (max-width: 768px) {
+            .order-container { grid-template-columns: 1fr; gap: 25px; }
+            .column-details { grid-column: span 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+     <!-- TOP BAR -->
+    <div class="topbar">
+    <div class="topbar-icons">
+      <a href="https://www.instagram.com/drapee.hijab" target="_blank">
+       <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-instagram " viewBox="0 0 18 18">
+      <path fill="currentColor" d="M8.77 1.58c2.34 0 2.62.01 3.54.05.86.04 1.32.18 1.63.3.41.17.7.35 1.01.66.3.3.5.6.65 1 .12.32.27.78.3 1.64.05.92.06 1.2.06 3.54s-.01 2.62-.05 3.54a4.79 4.79 0 01-.3 1.63c-.17.41-.35.7-.66 1.01-.3.3-.6.5-1.01.66-.31.12-.77.26-1.63.3-.92.04-1.2.05-3.54.05s-2.62 0-3.55-.05a4.79 4.79 0 01-1.62-.3c-.42-.16-.7-.35-1.01-.66-.31-.3-.5-.6-.66-1a4.87 4.87 0 01-.3-1.64c-.04-.92-.05-1.2-.05-3.54s0-2.62.05-3.54c.04-.86.18-1.32.3-1.63.16-.41.35-.7.66-1.01.3-.3.6-.5 1-.65.32-.12.78-.27 1.63-.3.93-.05 1.2-.06 3.55-.06zm0-1.58C6.39 0 6.09.01 5.15.05c-.93.04-1.57.2-2.13.4-.57.23-1.06.54-1.55 1.02C1 1.96.7 2.45.46 3.02c-.22.56-.37 1.2-.4 2.13C0 6.1 0 6.4 0 8.77s.01 2.68.05 3.61c.04.94.2 1.57.4 2.13.23.58.54 1.07 1.02 1.56.49.48.98.78 1.55 1.01.56.22 1.2.37 2.13.4.94.05 1.24.06 3.62.06 2.39 0 2.68-.01 3.62-.05.93-.04 1.57-.2 2.13-.41a4.27 4.27 0 001.55-1.01c.49-.49.79-.98 1.01-1.56.22-.55.37-1.19.41-2.13.04-.93.05-1.23.05-3.61 0-2.39 0-2.68-.05-3.62a6.47 6.47 0 00-.4-2.13 4.27 4.27 0 00-1.02-1.55A4.35 4.35 0 0014.52.46a6.43 6.43 0 00-2.13-.41A69 69 0 008.77 0z">
+      </path>
+      <path fill="currentColor" d="M8.8 4a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.43a2.92 2.92 0 110-5.85 2.92 2.92 0 010 5.85zM13.43 5a1.05 1.05 0 100-2.1 1.05 1.05 0 000 2.1z">
+      </path>
+      </svg>
+      </a>
+      <a href="https://www.tiktok.com/@drapee.hijab/" target="_blank">
+      <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-tiktok " width="16" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8.02 0H11s-.17 3.82 4.13 4.1v2.95s-2.3.14-4.13-1.26l.03 6.1a5.52 5.52 0 11-5.51-5.52h.77V9.4a2.5 2.5 0 101.76 2.4L8.02 0z" fill="currentColor">
+      </path>
+      </svg>
+      </a>
+      <a href="mailto:drapeehijab@gmail.com">
+      <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M3.75 5.25L3 6V18L3.75 18.75H20.25L21 18V6L20.25 5.25H3.75ZM4.5 7.6955V17.25H19.5V7.69525L11.9999 14.5136L4.5 7.6955ZM18.3099 6.75H5.68986L11.9999 12.4864L18.3099 6.75Z" fill="#080341"/>
+      </svg>
+      </a>
+    </div>
+    <div class="topbar-center">Shipping In Malaysia</div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+     <div class="nav-left">
+      <a href="index.html">Home</a>
+      <a href="hijab_catalog.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-center">
+      <a href="index.html" class="nav-brand-wrap">
+        <img src="images/drapee-lockup.png" alt="DRAPEÉ" class="nav-brand-logo">
+      </a>
+      <div class="nav-tagline">Handmade Designer Drape</div>
+    </div>
+    <div class="nav-right">
+      <span id="navAuthSlot"></span>
+      
+
+      <a href="guest_checkout.html">
+      <button class="icon-btn cart-icon" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge">0</span>
+      </button>
+      </a>
+    </div>
+  </nav>
+
+        <div class="order-container">
+        <!-- COLUMN 1: MODEL LIFESTYLE & VIDEO VIEWPORT -->
+        <div class="column-model-holder">
+            <img id="order-model-img" src="" alt="Hijab Model Styling Display">
+        </div>
+
+        <!-- COLUMN 2: FLAT LAY PATTERN GRID VIEWPORT -->
+        <div class="column-flat-holder">
+            <img id="order-flat-img" src="" alt="Hijab Flat Layout View">
+        </div>
+
+        
+                     <!-- FULL WIDTH BOTTOM VIDEO SPAN: PERFECTLY CENTERED DIRECTLY UNDER BOTH MEDIA IMAGES -->
+        <div class="bottom-video-row">
+            <div class="video-wrapper">
+                <!-- THE CHANGES: Removed inner source tag, moved video file path directly into the main src attribute, and added controls -->
+                <video autoplay loop muted playsinline controls id="order-video-node" src="video/bawal.mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </div>
+
+
+        <!-- PREMIUM FULL-SCREEN LIGHTBOX OVERLAY FRAME -->
+<div id="screenLightbox" class="lightbox-overlay" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <div class="lightbox-media-container" onclick="event.stopPropagation()">
+        <!-- Elements will be cloned inside here dynamically by JavaScript -->
+        <div id="lightbox-content-slot"></div>
+    </div>
+</div>
+
+<!-- ======================================================== -->
+<!-- ADD TO BAG MODAL MARKUP (was missing - JS/CSS existed but -->
+<!-- no matching HTML, so triggerAddToBagModal() had nothing   -->
+<!-- to show and threw a silent error instead)                 -->
+<!-- ======================================================== -->
+<div id="addToBagModal" class="bag-modal-overlay" onclick="if(event.target===this) closeAddToBagModal()">
+    <div class="bag-modal-container">
+        <p class="bag-modal-status-title">Item added to your bag.</p>
+        <div class="bag-modal-content-grid">
+            <div class="bag-modal-image-box">
+                <img id="modal-bag-product-img" src="" alt="Product added to bag">
+            </div>
+            <div class="bag-modal-info-box">
+                <p id="modal-bag-product-title" class="bag-modal-product-name"></p>
+                <div class="bag-modal-price-row">
+                    <span id="modal-bag-price-new" class="bag-modal-price-current"></span>
+                    <span id="modal-bag-price-old" class="bag-modal-price-original"></span>
+                </div>
+                <div class="bag-modal-action-buttons">
+                    <button class="btn-bag-modal btn-checkout-action" onclick="goToCheckoutPage()">Checkout</button>
+                    <button class="btn-bag-modal btn-continue-action" onclick="closeAddToBagModal()">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+                <!-- COLUMN 3: TEXT METADATA COMPONENT & PURCHASE CONTAINER ENGINE -->
+        <div class="column-details">
+            
+            <!-- Product Navigation Header Controls -->
+            <p class="product-series-meta" id="order-meta-breadcrumbs">BAWAL COTTON CURVE BIDANG 45 - LATTE</p>
+            <div class="nav-control-row">
+                <button class="btn-nav-control" onclick="history.back()">PREV</button>
+                <button class="btn-nav-control" onclick="alert('Next product variant loading...')">NEXT</button>
+            </div>
+
+            <!-- Dynamic Product Titles -->
+            <h1 id="order-title" class="product-main-title">BAWAL COTTON CURVE<br>BIDANG 45 - LATTE</h1>
+            
+            <!-- Pricing Engine & Savings Tag Badge -->
+            <div class="price-row">
+                <span id="order-price-new" class="price-current">RM 18.00</span>
+                <span id="order-price-old" class="price-old">RM 24.00</span>
+                <span id="order-savings-badge" class="badge-saved-tag">You saved RM 6.00</span>
+            </div>
+
+            <!-- Sale Flash Ribbon Tag -->
+            <div class="sale-strip-ribbon">* SALE ! SALE !</div>
+
+            
+            <div class="reference-number-row">
+                Ref No <strong id="selected-reference-label">BCU45 - LATT</strong>
+            </div>
+
+            <!-- Interactive Quantity Counter Block Component -->
+            <div class="quantity-picker-box">
+                <button class="qty-adjust" onclick="changeQty(-1)">&minus;</button>
+                <input type="number" id="qty-input-value" value="1" min="1" readonly>
+                <button class="qty-adjust" onclick="changeQty(1)">&#43;</button>
+            </div>
+
+            <!-- Auxiliary Informational Row Link -->
+            <div class="shipping-rate-trigger" onclick="alert('Domestic Shipping: West MY RM10/kg, Sabah/Sarawak RM16/kg.')">
+                Shipping Rate +
+            </div>
+
+            <!-- Add to Bag Primary Action Control Trigger (FIXED: Calls your white modal popup instead of browser alert) -->
+            <button class="btn-order-page btn-add-bag" onclick="triggerAddToBagModal()">
+                add to bag
+            </button>
+
+
+            <!-- Product Rating Stars Visual Placeholder Layer -->
+            <div class="rating-stars-row">
+                <span class="review-text-label">No Review</span>
+            </div>
+
+            <!-- Informational Layer Dropdown Accordions Group -->
+            <div class="product-info-accordions">
+                
+                <!-- Accordion Section 1: Product Details -->
+                <div class="accordion-item active">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Product Details</span> 
+                        <span class="icon">&minus;</span>
+                    </button>
+                    <div class="accordion-content" style="display: block;">
+                        <p class="product-sub-heading-type" id="order-description-title"></p>
+                        
+                        <div class="specs-list-group">
+                            <p>Type: Square Scarf</p>
+                            <p>Material: Premium Cotton Voile</p>
+                            <p>Measurement: 45'</p>
+                            <p>Adornment:  Drapeé Tag</p>
+                        </div>
+
+                        <p class="disclaimer-text-block">
+                            • <strong>DISCLAIMER</strong>: Bear in mind that color may vary slightly from the picture due to camera flash/varying monitor/display resolution. We strive to make the colors as accurate as possible.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accordion Section 2: Return & Exchange Policy -->
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>Return & Exchange Policy</span> 
+                        <span class="icon">&#43;</span>
+                    </button>
+                    <div class="accordion-content" style="display: none;">
+                        <p><strong>Goods sold are not returnable. Only defected items</strong> that are in an unwashed, unaltered and unworn condition will be accepted if the items are returned within 7 days of receipt.</p>
+                        <br>
+                        <p>However, customers are advised to <strong>notify us via whatsapp at +60169704301</strong> by quoting the order number and the product details.</p>
+                        <br>
+                        <p>NOTE: The exchange will be on original color stated at previous order only, any changes of color are not allowed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div> <!-- End of .order-container (was never closed in the original file) -->
+
+
+    <!-- FOOTER -->
+         <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">/DRAPEÉ</div>
+        <p class="footer-desc">A Collection Crafted for Every Chapter of Your Story</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html" target="_blank">Home</a></li>
+          <li><a href="about.html" target="_blank">About Us</a></li>
+          <li><a href="hijab_catalog.html" target="_blank">Shop</a></li>
+          <li><a href="contact.html" target="_blank">Contact</a></li>
+        </ul>
+        <br>
+        <h4>Social Media</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/drapee.hijab/" target="_blank">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@drapee.hijab" target="_blank">TikTok</a></li>
+          <li><a href="mailto:drapeehijab@gmail.com">E-mail</a></li>
+        </ul>
+      </div>
+    
+     <div class="footer-map">
+        <h4>Find Us</h4>
+        <div class="footer-map-frame">
+          <img src="images/malaysia-map_new.jpg" usemap="#footer-location-map" alt="Map showing DRAPEÉ's location" sizes="100%">
+          <map name="footer-location-map">
+            <area target="_blank" alt="Drapee Hijab Store in Sunway Pyramid" title="Drapee Hijab Store in Sunway Pyramid" href="https://www.sunwaypyramid.com/" coords="113,209,122,212,132,213,145,213,145,222,149,236,156,240,149,248,134,251,127,240,120,232,112,217" shape="poly">
+          </map>
+        </div>
+        <p>--Click on Selangor--</p><p class="footer-map-caption">Visit us at <a href="https://www.sunwaypyramid.com/" target="_blank">Sunway Pyramid</a>, Selangor</p>
+      </div>
+    </div>
+
+        <div style="display:flex; justify-content:space-between; max-width:1300px; margin:0 auto; border-top:1px solid rgba(248,241,234,0.25); padding:18px 20px; font-size:11px; color:rgba(248,241,234,0.75);">
+            <span>© 2026 DRAPEÉ HIJAB. All rights reserved.</span>
+            <span>Privacy · Terms</span>
+        </div>
+
+        <!-- SITE META / ASSIGNMENT DISCLAIMER -->
+        <div style="background:#fff; color:#7c6b66; font-size:11px; text-align:center; padding:16px 24px; line-height:1.7;">
+            <strong style="color:#121212;">Created:</strong> 11 September 2025 &nbsp;|&nbsp; <strong style="color:#121212;">Last updated:</strong> <span id="last-updated-order"></span><br/>
+            Disclaimer: this website's layout and design are used purely as a learning/template reference, adapted with permission-style acknowledgement from the visual style of Hanami, Alhumaira, TopHijab, Dreamyza and Tudungpeople. All product names, photos and brand marks belong to their respective owners.
+        </div>
+    </footer>
+
+    <!-- Footer Ticker -->
+    <div class="marquee-ticker-container">
+        <div class="marquee-scroller-mesh">
+            <span>10% OFF | Shipping Worldwide | Collect Points &nbsp;&nbsp;&bull;&nbsp;&nbsp;</span>
+        </div>
+    </div>
+
+    <style>
+        .marquee-ticker-container { position: fixed; bottom: 0; width: 100%; background: #000; color: #fff; padding: 10px; text-transform: uppercase; font-size: 11px; z-index: 500; }
+        .marquee-scroller-mesh { white-space: nowrap; }
+    </style>
+
+    <script src="auth.js"></script>
+    <script>
+    // Handles incrementing and decrementing the quantity counter block field value
+    function changeQty(amount) {
+        const qtyInput = document.getElementById('qty-input-value');
+        if (qtyInput) {
+            let currentVal = parseInt(qtyInput.value) || 1;
+            currentVal += amount;
+            if (currentVal < 1) currentVal = 1;
+            qtyInput.value = currentVal;
+        }
+    }
+
+    function loadOrderData() {
+        const urlParams = new URLSearchParams(window.location.search);
+        
+        // 1. Extract dynamic metadata from the incoming catalog URL query parameters string
+        const product = urlParams.get('product') || 'Bawal Cotton Curve Bidang 45 - Latte';
+        const price = urlParams.get('price') || '18.00';
+        const oldprice = urlParams.get('oldprice') || '24.00';
+        const modelImage = urlParams.get('image') || '';
+        const flatImage = urlParams.get('flatimage') || '';
+
+        const decodedProduct = decodeURIComponent(product);
+
+        // 2. Inject text values cleanly into Top Hijab text nodes targets
+        const titleElement = document.getElementById('order-title');
+        if (titleElement) {
+            titleElement.innerHTML = decodedProduct.replace(' - ', '<br>');
+        }
+        
+        const breadcrumbsElement = document.getElementById('order-meta-breadcrumbs');
+        if (breadcrumbsElement) {
+            breadcrumbsElement.innerText = decodedProduct.toUpperCase();
+        }
+
+        document.getElementById('order-price-new').innerText = 'RM ' + parseFloat(price).toFixed(2);
+        document.getElementById('order-price-old').innerText = 'RM ' + parseFloat(oldprice).toFixed(2);
+        
+               // ========================================================================
+        // DYNAMIC MEDIA AND PRODUCT SPECS CONTROLLER (ZERO MANUAL CODING FOR ALL 20+)
+        // ========================================================================
+        const videoPlayer = document.getElementById('order-video-node');
+        const bottomVideoRow = document.querySelector('.bottom-video-row');
+        const typeLabel = document.getElementById('dynamic-product-type-label');
+        
+        const modelHolder = document.querySelector('.column-model-holder');
+        const flatHolder = document.querySelector('.column-flat-holder');
+
+        // Guardrails ensure your top main imagery layout boxes always remain visible
+        if (modelHolder) modelHolder.style.display = "flex";
+        if (flatHolder) flatHolder.style.display = "flex";
+
+        if (videoPlayer && bottomVideoRow) {
+            const upperProductTitle = decodedProduct.toUpperCase();
+            
+            // Targets your collapsible specs list paragraph block explicitly
+            const specsContainer = document.querySelector('.specs-list-group');
+
+            // 1. IF THE PRODUCT TYPE IS AN INNER VARIANT
+            if (upperProductTitle.includes('INNER') || upperProductTitle.includes('INR')) {
+                bottomVideoRow.style.display = "none"; // Clear the bottom video canvas row
+                
+                if (typeLabel) typeLabel.innerText = "Type: Premium Snowcap Inner Collection";
+                
+                // Inject custom inner snowcap specifications dynamically into the DOM
+                if (specsContainer) {
+                    specsContainer.innerHTML = `
+                        <p>Type: Premium Inner</p>
+                        <p>Material: Premium Cotton Viscose (Stretchable & Cool)</p>
+                        <p>Measurement: Free Size (Stretches comfortably)</p>
+                        <p>Adornment: Neat Under-chin Overlock Stitching</p>
+                    `;
+                }
+            } 
+            // 2. IF THE CHOSEN ITEM IS A SHAWL VARIATION
+            else if (upperProductTitle.includes('VOILE') || upperProductTitle.includes('VOILE')) {
+                bottomVideoRow.style.display = "flex"; // Restore visibility to media row
+                videoPlayer.src = "video/shawl.mp4"; 
+                
+                if (typeLabel) typeLabel.innerText = "Type: Long Shawl Scarf Collection";
+                
+                // Inject custom long shawl metrics dynamically into the DOM
+                if (specsContainer) {
+                    specsContainer.innerHTML = `
+                        <p>Type: Long Scarf Shawl Collection</p>
+                        <p>Material: Premium Chiffon Matte / Silk Satin</p>
+                        <p>Measurement: 1.8m x 0.7m (Standard Long Shawl)</p>
+                        <p>Adornment: Drapeé Metal Tag Finish</p>
+                    `;
+                }
+                
+                videoPlayer.load();
+                videoPlayer.play().catch(err => console.log("Media channel waiting interaction:", err));
+            } 
+            // 3. DEFAULT BEHAVIOR (BAWAL / SQUARE SCARVES)
+            else {
+                bottomVideoRow.style.display = "flex"; // Restore visibility to media row
+                videoPlayer.src = "video/bawal.mp4"; 
+                
+                if (typeLabel) typeLabel.innerText = "Type: Square Scarf";
+                
+                // Inject custom curve square bawal characteristics dynamically into the DOM
+                if (specsContainer) {
+                    specsContainer.innerHTML = `
+                        <p>Type: Square Scarf (Bawal with End Curve Styles)</p>
+                        <p>Material: Premium Cotton Voile Premium</p>
+                        <p>Measurement: Bidang 45' / 50' Dimensions</p>
+                        <p>Adornment: Drapeé Signature Tag</p>
+                    `;
+                }
+                
+                videoPlayer.load();
+                videoPlayer.play().catch(err => console.log("Media channel waiting interaction:", err));
+            }
+        }
+ 
+
+        // ==========================================
+        // AUTOMATIC REF NO DETECTION LOGIC
+        // ==========================================
+        if (decodedProduct.includes('-')) {
+            const parts = decodedProduct.split('-');
+            const seriesPart = parts[0].trim().toUpperCase(); 
+            const colorPart = parts[1].trim().toUpperCase();  
+            
+            let prefixCode = "BCU45"; 
+            
+            if (seriesPart.includes("PLAIN 45")) {
+                prefixCode = "PL45";
+            } else if (seriesPart.includes("PRINTED 45")) {
+                prefixCode = "PR45";
+            } else if (seriesPart.includes("PLAIN 50")) {
+                prefixCode = "PL50";
+            } else if (seriesPart.includes("PRINTED 50")) {
+                prefixCode = "PR50";
+            } else if (seriesPart.includes("SHAWL")) {
+                prefixCode = "SHWL";
+            } else if (seriesPart.includes("INNER")) {
+                prefixCode = "INNR";
+            }
+
+            const shortColor = colorPart.substring(0, 4);
+            const dynamicRefNo = `${prefixCode} - ${shortColor}`;
+            
+            const referenceLabel = document.getElementById('selected-reference-label');
+            if (referenceLabel) {
+                referenceLabel.innerText = dynamicRefNo;
+            }
+        }
+
+        // Calculate total exact metric savings amount dynamically
+        const savings = parseFloat(oldprice) - parseFloat(price);
+        const savingsBadge = document.getElementById('order-savings-badge');
+        if (savingsBadge) {
+            savingsBadge.innerText = 'You saved RM ' + savings.toFixed(2);
+        }
+
+        // ==========================================
+        // DYNAMIC PATTERN IMAGE PLACEMENTS
+        // ==========================================
+        if (modelImage) {
+            document.getElementById('order-flat-img').src = decodeURIComponent(modelImage);
+        }
+        if (flatImage) {
+            document.getElementById('order-model-img').src = decodeURIComponent(flatImage);
+        }
+    }
+
+       // ==========================================
+    // INTERACTIVE FULL-SCREEN VIEWPORT CONTROLLER (FIXED FOR LOCAL VIDEO PLAYBACK)
+    // ==========================================
+    document.addEventListener("DOMContentLoaded", function() {
+        const clickableMedia = [
+            document.getElementById('order-model-img'),
+            document.getElementById('order-flat-img'),
+            document.getElementById('order-video-node')
+        ];
+
+        clickableMedia.forEach(media => {
+            if (media) {
+                media.addEventListener('click', function() {
+                    const slot = document.getElementById('lightbox-content-slot');
+                    const lightbox = document.getElementById('screenLightbox');
+                    
+                    // Bersihkan paparan kandungan lama dalam slot lightbox
+                    slot.innerHTML = '';
+
+                    // 1. SEMAK JIKA ELEMEN YANG DIKLIK ADALAH VIDEO
+                    if (media.tagName.toLowerCase() === 'video') {
+                        // Bina elemen video baru secara langsung daripada mencipta klon yang rosak
+                        const newVideo = document.createElement('video');
+                        
+                        // Ambil laluan fail video semasa yang sedang dimainkan di skrin utama
+                        newVideo.src = media.src; 
+                        newVideo.controls = true; // Menyediakan butang Play/Pause/Volume pada skrin penuh
+                        newVideo.autoplay = true;
+                        newVideo.style.maxWidth = "100%";
+                        newVideo.style.maxHeight = "85vh";
+                        
+                        // Masukkan video baru ke dalam slot popup dan mainkan
+                        slot.appendChild(newVideo);
+                        newVideo.play().catch(err => console.log("Playback interaction error:", err));
+                    } else {
+                        // 2. JIKA ELEMEN ADALAH GAMBAR, KEKALKAN KAEDAH KLON ASAL
+                        const clone = media.cloneNode(true);
+                        clone.removeAttribute('id');
+                        slot.appendChild(clone);
+                    }
+
+                    // Tampilkan kotak hitam skrin penuh (lightbox overlay)
+                    lightbox.classList.add('show');
+                });
+            }
+        });
+    });
+
+    function closeLightbox() {
+        const lightbox = document.getElementById('screenLightbox');
+        const slot = document.getElementById('lightbox-content-slot');
+        if (lightbox) {
+            lightbox.classList.remove('show');
+            // Hentikan penstriman video serta-merta apabila popup ditutup supaya suara video mati
+            setTimeout(() => { slot.innerHTML = ''; }, 300);
+        }
+    }
+
+    // Collapsible informational details layer dropdown controller
+    function toggleAccordion(button) {
+        const content = button.nextElementSibling;
+        const icon = button.querySelector('.icon');
+        content.style.display = content.style.display === "block" ? "none" : "block";
+        icon.innerHTML = content.style.display === "block" ? "&minus;" : "+";
+    }
+
+    // Run engine on DOM resource allocation completion
+    window.onload = loadOrderData;
+        // ========================================================================
+    // LOGIK JAVASCRIPT PEMACU KOTAK POPUP MODAL ADD TO BAG (BAGIAN SCRIPT)    
+    // ========================================================================
+    function triggerAddToBagModal() {
+        // 1. Ambil data produk dinamik dari skrin paparan order anda [INDEX]
+        const activeTitle = document.getElementById('order-title')?.innerText || "Premium Scarf";
+        const activePriceNew = document.getElementById('order-price-new')?.innerText || "RM 0.00";
+        const activePriceOld = document.getElementById('order-price-old')?.innerText || "RM 0.00";
+        const activeModelImg = document.getElementById('order-model-img')?.getAttribute('src') || "";
+         const selectedQty = parseInt(document.getElementById('qty-input-value')?.value) || 1;
+
+         // 1b. INI BAHAGIAN YANG HILANG SEBELUM INI — simpan produk ini betul-betul
+        // ke dalam beg troli (localStorage) supaya ia muncul di guest_checkout.html
+        const cleanTitle = activeTitle.replace(/\n/g, ' - ');
+        const numericPriceNew = parseFloat(activePriceNew.replace(/[^\d.]/g, '')) || 0;
+        const numericPriceOld = parseFloat(activePriceOld.replace(/[^\d.]/g, '')) || numericPriceNew;
+       
+        drapeeAddToCart({
+            title: cleanTitle,
+            priceNew: numericPriceNew,
+            priceOld: numericPriceOld,
+            image: activeModelImg,
+            qty: selectedQty
+        });
+
+        // 2. Suntik data-data tersebut masuk ke dalam slot placeholder modal popup secara automatik [INDEX]
+        const modalTitleNode = document.getElementById('modal-bag-product-title');
+        if (modalTitleNode) {
+            modalTitleNode.innerText = activeTitle.replace(/\n/g, ' - ');
+        }
+        
+        document.getElementById('modal-bag-price-new').innerText = activePriceNew;
+        document.getElementById('modal-bag-price-old').innerText = activePriceOld;
+        
+        const modalImgNode = document.getElementById('modal-bag-product-img');
+        if (modalImgNode) {
+            modalImgNode.src = activeModelImg;
+        }
+
+        // 3. Hidupkan kelas aktif untuk memunculkan kotak putih di tengah skrin [INDEX]
+        const targetModal = document.getElementById('addToBagModal');
+        if (targetModal) {
+            targetModal.classList.add('active');
+        }
+    }
+
+    // Fungsi menutup tetingkap popup apabila butang Continue Shopping ditekan
+    function closeAddToBagModal() {
+        const targetModal = document.getElementById('addToBagModal');
+        if (targetModal) {
+            targetModal.classList.remove('active');
+        }
+        window.location.href = "hijab_catalog.html"; // Bawa pulang ke halaman katalog utama
+    }
+
+   
+      // Fungsi membawa pengguna terus ke checkout — barang dah pun disimpan
+    // dalam cart (localStorage) sejak butang "Add to Bag" ditekan tadi,
+    // jadi tak perlu hantar data produk melalui URL lagi.
+    function goToCheckoutPage() {
+        window.location.href = "guest_checkout.html";
+    }
+</script>
+
+<script>
+    (function () {
+        var modified = new Date(document.lastModified);
+        var formatted = modified.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+        var el = document.getElementById('last-updated-order');
+        if (el) { el.textContent = formatted; }
+    })();
+</script>
+
+</body>
+</html>
+

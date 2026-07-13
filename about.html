@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>/DRAPEÉ — About</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+ <link rel="stylesheet" href="style.css">
+ <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      background: var(--blush);
+      height: 8px;
+    }
+
+    /* ── ABOUT HERO SECTION ── */
+    .about-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 520px;
+      background: var(--cream);
+    }
+
+    /* Left: text panel */
+    .about-text-panel {
+      background: var(--cream);
+      padding: 64px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+    /* tan accent bar on left edge */
+    .about-text-panel::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 8px;
+      background: var(--cream);
+    }
+    .about-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 28px;
+    }
+    .about-body {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-mid);
+      margin-bottom: 20px;
+    }
+
+    /* Designer label */
+    .designer-label {
+      position: absolute;
+      bottom: 32px;
+      right: 40px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: var(--navy);
+      background: rgba(255,255,255,0.85);
+      padding: 6px 16px;
+    }
+
+    /* ── CRAFT SECTION ── */
+    .craft-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 400px;
+      background: var(--cream);
+    }
+    .craft-video {
+      overflow: hidden;
+    }
+    .craft-video img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .craft-text {
+      padding: 80px 72px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .craft-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--tan);
+      margin-bottom: 16px;
+    }
+    .craft-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 300;
+      color: var(--navy);
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+    .craft-body {
+      font-size: 15px;
+      line-height: 1.85;
+      color: var(--text-mid);
+      margin-bottom: 20px;
+    }
+
+    /* ── VALUES STRIP ── */
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--cream);
+      border-top: 1px solid maroon;
+      border-bottom: 1px solid maroon;
+    }
+    .value-item {
+      padding: 48px 40px;
+      border-right: 1px solid maroon;
+    }
+    .value-item:last-child { border-right: none; }
+    .value-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      color: maroon;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .value-title {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .value-desc {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-mid);
+    }
+
+ 
+    .mySlides {display: none;}
+    img {vertical-align: middle;}
+
+
+       /* Slideshow container — fills the right half of the hero grid */
+    .slideshow-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 520px;
+      overflow: hidden;
+    }
+ 
+    .slideshow-container .mySlides {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+ 
+    .slideshow-container .mySlides img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+ 
+    /* Prev/next arrows */
+    .slide-arrow {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 600;
+      background: rgba(0,0,0,0.25);
+      border-radius: 50%;
+      user-select: none;
+      transition: background 0.2s ease;
+      z-index: 2;
+    }
+    .slide-arrow:hover { background: rgba(0,0,0,0.45); }
+    .prev-arrow { left: 16px; }
+    .next-arrow { right: 16px; }
+
+    .active {
+    background-color: #717171;
+    transform: scale(1.2);
+    }
+
+     /* Dot indicators */
+    .dot-container {
+      position: absolute;
+      left: 0; right: 0;
+      bottom: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      z-index: 2;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.55);
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .dot.active {
+      background: #fff;
+      transform: scale(1.5);
+    }
+
+    /* Fading animation */
+    .fade {
+     animation-name: fade;
+    animation-duration: 1.5s;
+    }
+
+    @keyframes fade {
+    from {opacity: .4} 
+    to {opacity: 1}
+    }
+
+     /* Responsive: stack hero on smaller screens */
+    @media only screen and (max-width: 900px) {
+      .about-hero { grid-template-columns: 1fr; }
+      .slideshow-container { min-height: 360px; }
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-icons">
+      <a href="https://www.instagram.com/drapee.hijab" target="_blank">
+       <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-instagram " viewBox="0 0 18 18">
+      <path fill="currentColor" d="M8.77 1.58c2.34 0 2.62.01 3.54.05.86.04 1.32.18 1.63.3.41.17.7.35 1.01.66.3.3.5.6.65 1 .12.32.27.78.3 1.64.05.92.06 1.2.06 3.54s-.01 2.62-.05 3.54a4.79 4.79 0 01-.3 1.63c-.17.41-.35.7-.66 1.01-.3.3-.6.5-1.01.66-.31.12-.77.26-1.63.3-.92.04-1.2.05-3.54.05s-2.62 0-3.55-.05a4.79 4.79 0 01-1.62-.3c-.42-.16-.7-.35-1.01-.66-.31-.3-.5-.6-.66-1a4.87 4.87 0 01-.3-1.64c-.04-.92-.05-1.2-.05-3.54s0-2.62.05-3.54c.04-.86.18-1.32.3-1.63.16-.41.35-.7.66-1.01.3-.3.6-.5 1-.65.32-.12.78-.27 1.63-.3.93-.05 1.2-.06 3.55-.06zm0-1.58C6.39 0 6.09.01 5.15.05c-.93.04-1.57.2-2.13.4-.57.23-1.06.54-1.55 1.02C1 1.96.7 2.45.46 3.02c-.22.56-.37 1.2-.4 2.13C0 6.1 0 6.4 0 8.77s.01 2.68.05 3.61c.04.94.2 1.57.4 2.13.23.58.54 1.07 1.02 1.56.49.48.98.78 1.55 1.01.56.22 1.2.37 2.13.4.94.05 1.24.06 3.62.06 2.39 0 2.68-.01 3.62-.05.93-.04 1.57-.2 2.13-.41a4.27 4.27 0 001.55-1.01c.49-.49.79-.98 1.01-1.56.22-.55.37-1.19.41-2.13.04-.93.05-1.23.05-3.61 0-2.39 0-2.68-.05-3.62a6.47 6.47 0 00-.4-2.13 4.27 4.27 0 00-1.02-1.55A4.35 4.35 0 0014.52.46a6.43 6.43 0 00-2.13-.41A69 69 0 008.77 0z">
+      </path>
+      <path fill="currentColor" d="M8.8 4a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.43a2.92 2.92 0 110-5.85 2.92 2.92 0 010 5.85zM13.43 5a1.05 1.05 0 100-2.1 1.05 1.05 0 000 2.1z">
+      </path>
+      </svg>
+      </a>
+      <a href="https://www.tiktok.com/@drapee.hijab/" target="_blank">
+      <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-tiktok " width="16" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8.02 0H11s-.17 3.82 4.13 4.1v2.95s-2.3.14-4.13-1.26l.03 6.1a5.52 5.52 0 11-5.51-5.52h.77V9.4a2.5 2.5 0 101.76 2.4L8.02 0z" fill="currentColor">
+      </path>
+      </svg>
+      </a>
+      <a href="mailto:drapeehijab@gmail.com">
+      <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M3.75 5.25L3 6V18L3.75 18.75H20.25L21 18V6L20.25 5.25H3.75ZM4.5 7.6955V17.25H19.5V7.69525L11.9999 14.5136L4.5 7.6955ZM18.3099 6.75H5.68986L11.9999 12.4864L18.3099 6.75Z" fill="#080341"/>
+      </svg>
+      </a>
+
+    </div>
+    <div class="topbar-center">Shipping In Malaysia</div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-left">
+      <a href="index.html">Home</a>
+      <a href="hijab_catalog.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-center">
+      <a href="index.html" class="nav-brand-wrap">
+        <img src="images/drapee-lockup.png" alt="DRAPEÉ" class="nav-brand-logo">
+      </a>
+      <div class="nav-tagline">Handmade Designer Drape</div>
+    </div>
+    <div class="nav-right">
+      <span id="navAuthSlot"></span>
+
+      <a href="guest_checkout.html">
+      <button class="icon-btn cart-icon" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge">0</span>
+      </button>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ABOUT HERO -->
+  <section class="about-hero">
+    <!-- Left: text -->
+    <div class="about-text-panel">
+      <h1 class="about-title">About DRAPEÉ</h1>
+        <div style="color:  #1a2744; size: 20px; font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif; line-height: 1.85;" ><h2>Objective:</h2></div> 
+        <ul>
+        <div style="color: #5a6070; size: 12px; font-family: Arial, Helvetica, sans-serif; line-height: 1.85;"><li>To provide high-quality hijabs at affordable and competitive prices.</li>
+        <li>To boost sales and business growth by continuously improving product quality and introducing new hijab collections.</li></div>
+      </ul>
+      <br>
+      <p class="about-body">
+        We believe a hijab is more than fabric — it's a statement of identity, faith, and style. Our journey began with a simple idea: that modest wear shouldn't mean compromising on quality, comfort, or design.
+      </p>
+      <p class="about-body">
+        Every piece in our collection is thoughtfully selected and crafted to drape effortlessly, offering the perfect balance of elegance and ease for everyday wear. From breathable everyday essentials to statement pieces for special occasions, we design for the modern woman who wants to feel confident, comfortable, and beautifully covered.
+      </p>
+      
+    </div>
+
+    <div class="slideshow-container">
+      <div class="mySlides fade">
+        <img src="images/bawal corak 6.jpg" alt="Bawal Corak"/>
+      </div>
+      <div class="mySlides fade">
+        <img src="images/bawal.jpg" alt="Bawal"/>
+      </div>
+      <div class="mySlides fade">
+        <img src="images/shawl.jpg" alt="Shawl"/>
+      </div>
+      <div class="mySlides fade">
+        <img src="images/tudung sarung.jpg" alt="Tudung Sarung"/>
+      </div>
+    
+
+      <span class="slide-arrow prev-arrow" onclick="changeSlide(-1)">&#10094;</span>
+      <span class="slide-arrow next-arrow" onclick="changeSlide(1)">&#10095;</span>
+ 
+      <div class="dot-container">
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+        <span class="dot" onclick="goToSlide(3)"></span>
+        <span class="dot" onclick="goToSlide(4)"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRAFT SECTION -->
+  <section class="craft-section">
+    <div class="craft-video" align="center">
+      <video controls height="900">
+          <source src="video/Drapee Video.mp4" type="video/mp4">
+          <source src="video/Drapee Video.mp4" type="video/ogg">
+          Your browser does not support the video element
+        </video>
+    </div>
+    <div class="craft-text">
+      <p class="craft-eyebrow">Our Process</p>
+      <h2 class="craft-title">Handcrafted<br/>in Malaysia</h2>
+      <p class="craft-body" align="justify">
+        Every hijab begins long before it reaches your hands — with the careful selection of premium, breathable fabric chosen specifically for its softness, weight, and effortless drape, because the right material is what makes a hijab comfortable enough to wear from sunrise to sunset. Once the fabric is approved, it moves into production, where each piece is precisely cut and stitched by hand, with close attention paid to the edges, seams, and overall shape so that every hijab holds its form beautifully whether it's styled simply or wrapped with more detail. 
+      </p>
+      <p class="craft-body" align="justify">
+        Throughout this stage, we carry out ongoing quality checks — examining the stitching, checking for any loose threads, and making sure the color and texture remain consistent across every batch — because we believe small details are what separate an ordinary hijab from one that truly feels premium. Once a piece passes our final inspection, it's neatly folded, wrapped, and packaged with care, ready to be sealed and prepared for delivery. From there, every order is handled attentively before it's shipped straight to your doorstep, so that what arrives isn't just a hijab, but a small, thoughtful experience from Drapee to you.
+      </p>
+    </div>
+  </section>
+
+  <!-- VALUES STRIP -->
+  <div class="values">
+    <div class="value-item">
+      <div class="value-num">Vision</div>
+      <div class="value-title">Elegant Hijabs</div>
+      <div class="value-desc">To becomse a trusted and leading modest fashion brand that empowers Muslim women through comfortable, elegant, and high-quality hijabs</div>
+    </div>
+    <div class="value-item">
+      <div class="value-num">Mission</div>
+      <div class="value-title">Premium Fabrics</div>
+      <div class="value-desc">To provide premium-quality hijabs that combine elegance, comfort, and functionality</div>
+    </div>
+    <div class="value-item">
+      <div class="value-num">Motto</div>
+      <div class="value-title">Beautiful Drape</div>
+      <div class="value-desc">Grace in Every Drape</div>
+    </div>
+  </div>
+
+ 
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">/DRAPEÉ</div>
+        <p class="footer-desc">A Collection Crafted for Every Chapter of Your Story</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html" target="_blank">Home</a></li>
+          <li><a href="about.html" target="_self">About Us</a></li>
+          <li><a href="hijab_catalog.html" target="_blank">Shop</a></li>
+          <li><a href="contact.html" target="_blank">Contact</a></li>
+        </ul>
+        <br>
+        <h4>Social Media</h4>
+         <ul>
+          <li><a href="https://www.instagram.com/drapee.hijab/" target="_blank">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@drapee.hijab" target="_blank">TikTok</a></li>
+          <li><a href="mailto:drapeehijab@gmail.com">E-mail</a></li>
+        </ul>
+      </div>
+      
+
+    
+     <div class="footer-map">
+        <h4>Find Us</h4>
+        <div class="footer-map-frame">
+          <img src="images/malaysia-map_new.jpg" usemap="#footer-location-map" alt="Map showing DRAPEÉ's location" sizes="100%">
+          <map name="footer-location-map">
+            <area target="_blank" alt="Drapee Hijab Store in Sunway Pyramid" title="Drapee Hijab Store in Sunway Pyramid" href="https://www.sunwaypyramid.com/" coords="113,209,122,212,132,213,145,213,145,222,149,236,156,240,149,248,134,251,127,240,120,232,112,217" shape="poly">
+          </map>
+        </div>
+        <p>--Click on Selangor--</p><p class="footer-map-caption">Visit us at <a href="https://www.sunwaypyramid.com/" target="_blank">Sunway Pyramid</a>, Selangor</p>
+      </div>
+    </div>
+
+     <div class="footer-bottom">
+      <span>© 2025 /DRAPEÉ. All rights reserved.</span>
+      <span>Privacy · Terms</span>
+    </div>
+
+    <!-- SITE META / ASSIGNMENT DISCLAIMER -->
+    <div class="footer-meta">
+      <strong>Created:</strong> 11 September 2025 &nbsp;|&nbsp; <strong>Last updated:</strong><span id='last-updated'></span><br/>
+      Disclaimer: this website's layout and design are used purely as a learning/template reference, adapted with permission-style acknowledgement from the visual style of Hanami, Alhumaira, TopHijab, Dreamyza and Tudungpeople. All product names, photos and brand marks belong to their respective owners.
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script>
+    (function () {
+      var modified = new Date(document.lastModified);
+      var formatted = modified.toLocaleDateString('en-GB', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      });
+      document.getElementById('last-updated').textContent = formatted;
+    })();
+  </script>
+   
+
+     <script>
+    let slideIndex = 1;
+    let slideTimer;
+ 
+    showSlide(slideIndex);
+    startAutoplay();
+ 
+    function showSlide(n) {
+      const slides = document.getElementsByClassName("mySlides");
+      const dots = document.getElementsByClassName("dot");
+ 
+      if (n > slides.length) { slideIndex = 1; }
+      if (n < 1) { slideIndex = slides.length; }
+ 
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      for (let i = 0; i < dots.length; i++) {
+        dots[i].classList.remove("active");
+      }
+ 
+      slides[slideIndex - 1].style.display = "block";
+      slides[slideIndex - 1].classList.add("fade");
+      dots[slideIndex - 1].classList.add("active");
+    }
+ 
+    function changeSlide(direction) {
+      slideIndex += direction;
+      showSlide(slideIndex);
+      restartAutoplay();
+    }
+ 
+    function goToSlide(n) {
+      slideIndex = n;
+      showSlide(slideIndex);
+      restartAutoplay();
+    }
+ 
+    function startAutoplay() {
+      slideTimer = setInterval(() => {
+        slideIndex++;
+        showSlide(slideIndex);
+      }, 3500);
+    }
+ 
+    function restartAutoplay() {
+      clearInterval(slideTimer);
+      startAutoplay();
+    }
+ 
+    document.querySelector(".slideshow-container").addEventListener("mouseenter", () => clearInterval(slideTimer));
+    document.querySelector(".slideshow-container").addEventListener("mouseleave", startAutoplay);
+  </script>
+</body>
+</html>

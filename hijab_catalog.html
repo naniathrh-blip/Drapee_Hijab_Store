@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>/DRAPEÉ - Hijab Catalog</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style> 
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* 2-Column Catalog Grid Setup */
+        .catalog-layout {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 40px;
+            align-items: stretch;
+        }
+
+        /* LEFT SIDEBAR FILTER TOOLS PANEL — tall white card reaching the bottom */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 28px 22px;
+        }
+
+        .sidebar h2 {
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        /* Centering wrapper framework block for the search bar form context */
+.search-form-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 20px auto;
+    width: 100%;
+}
+
+/* Input box width constraint (The key to shortening your search box size) */
+.search-input-container {
+    position: relative;
+    width: 300px; /* MAIN CHANGE: Adjust this size (e.g., 250px) to make the box even shorter or longer */
+    display: flex;
+    align-items: center;
+}
+
+/* Input field layout box constraints mapping configuration rules */
+.search-input-container input {
+    width: 100%;
+    /* Extra 40px right padding keeps text inputs from overlapping the embedded search icon */
+    padding: 10px 40px 10px 15px; 
+    font-size: 13px;
+    border: 1px solid #cccccc;
+    border-radius: 4px; /* Premium subtle curved smooth edge lines */
+    outline: none;
+    background-color: #ffffff;
+    transition: border-color 0.2s ease;
+}
+
+.search-input-container input:focus {
+    border-color: #121212; /* Darker border highlighting on field focus initialization */
+}
+
+/* Floating magnifying glass submit icon trigger anchor properties */
+.search-icon-btn {
+    position: absolute;
+    right: 5px; /* Firmly anchors the icon right against the far right internal input wall */
+    background: none;
+    border: none;
+    font-size: 15px; /* Adjust scale thickness of the magnifying glass lens 🔍 */
+    color: #888888;
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+        /* Style for the embedded results area */
+        .iframe-container {
+            margin-top: 20px;
+            display: none; /* Hidden by default until user searches */
+        }
+        iframe {
+            width: 100%;
+            height: 700px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .category-block {
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding-bottom: 10px;
+        }
+
+        /* Styling Heading Utama (Bawal, Shawl, Inner) */
+        .category-block h3 {
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            padding: 5px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .category-block h3 a {
+            text-decoration: none;
+            color: var(--text-color);
+            pointer-events: none; /* Biar klik pada tulisan juga mengaktifkan accordion */
+        }
+
+        /* Tambah Simbol + dan - di sebelah Kanan */
+        .category-block h3::after {
+            content: '+';
+            font-size: 14px;
+            font-weight: normal;
+            color: var(--text-muted);
+            transition: transform 0.2s ease;
+        }
+
+        .category-block.active h3::after {
+            content: '−';
+        }
+
+        /* ANIMASI BUKA KECUTE SUB-CATEGORIES (Sembunyi secara lalai) */
+        .sub-categories {
+            list-style: none;
+            padding-left: 10px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+        }
+
+        /* Kod apabila menu diaktifkan (Apabila class .active ditambah oleh JS) */
+        .category-block.active .sub-categories {
+            max-height: 250px; /* Had tinggi maksimum untuk membenarkan animasi */
+            padding-top: 8px;
+            padding-bottom: 5px;
+        }
+
+        .sub-categories li {
+            margin-bottom: 8px;
+        }
+
+        .sub-categories a {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+        }
+
+        .sub-categories a:hover, .sub-categories a.active {
+            color: var(--text-color);
+            font-weight: bold;
+        }
+
+        /* RIGHT CATALOG DISPLAY AREA */
+        .catalog-main {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Filter Utilities Row */
+        .utility-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .utility-dropdowns {
+            display: flex;
+            gap: 15px;
+        }
+
+        .utility-dropdowns select {
+            padding: 8px 16px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-color);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .product-count {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Product Grid Framework Setup */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            gap: 30px 20px;
+        }
+
+        /* Product Card Layout */
+        .product-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Circular Sale Badge Style */
+        .badge-sale {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: #000000;
+            color: #ffffff;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .badge-sale span {
+            font-size: 8px;
+            font-weight: normal;
+            margin-top: -3px;
+        }
+
+        /* Horizontal Sale Strip Ribbon */
+        .sale-strip {
+            background-color: #ff85ba;
+            color: #ffffff;
+            text-align: center;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 6px 0;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            z-index: 5;
+        }
+
+        /* Interactive Image Container */
+        .img-container {
+            position: relative;
+            width: 100%;
+            height: 340px;
+            background-color: #f7f5f2;
+            cursor: pointer;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        /* Image Toggles On Hover States */
+        .img-model { opacity: 1; z-index: 2; }
+        .img-flat { opacity: 0; z-index: 1; }
+
+        .product-card:hover .img-model { opacity: 0; }
+        .product-card:hover .img-flat { opacity: 1; }
+
+        /* Hover Overlay View Product Button Block */
+        .view-product-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            padding: 12px 0;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-color);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            z-index: 6;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .product-card:hover .view-product-overlay {
+            transform: translateY(0);
+        }
+
+        /* Product Typography Area */
+        .product-info {
+            padding: 15px 5px;
+            background-color: var(--card-bg);
+        }
+
+        .product-title {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            color: var(--text-color);
+        }
+
+        .price-box {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .price-old {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .price-new {
+            color: red;
+            font-weight: bold;
+        }
+
+/* ======================================================== */
+/* ADD TO BAG MODAL POPUP BACKDROP (TOP HIJAB STYLES)       */
+/* ======================================================== */
+.bag-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Malapkan latar belakang */
+    z-index: 200000; /* Sentiasa di atas video dan gambar */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* Aktif apabila butang Add to Bag diklik */
+.bag-modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Kontena Putih Tengah */
+.bag-modal-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 540px;
+    padding: 40px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+    position: relative;
+    border-radius: 0px; /* Reka bentuk petak klasik */
+}
+
+.bag-modal-status-title {
+    font-size: 13px;
+    font-weight: normal;
+    color: #555555;
+    text-align: center;
+    margin-bottom: 30px;
+    letter-spacing: 0.5px;
+}
+
+.bag-modal-content-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1.9fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.bag-modal-image-box {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-color: #f7f7f7;
+    overflow: hidden;
+    border: 1px solid #eaeaea;
+}
+
+.bag-modal-image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bag-modal-info-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.bag-modal-product-name {
+    font-size: 13px;
+    font-weight: normal;
+    color: #222222;
+    line-height: 1.5;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.bag-modal-price-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 35px;
+}
+
+.bag-modal-price-current { font-size: 15px; color: #d92222; font-weight: bold; }
+.bag-modal-price-original { font-size: 12px; text-decoration: line-through; color: #999999; }
+
+.bag-modal-action-buttons { display: flex; flex-direction: column; gap: 10px; }
+.btn-bag-modal { width: 100%; padding: 12px; font-size: 12px; text-align: center; cursor: pointer; border-radius: 0px; letter-spacing: 0.5px; transition: all 0.2s ease; }
+
+.btn-checkout-action { background-color: #ffffff; color: #000000; border: 1px solid #cccccc; }
+.btn-checkout-action:hover { border-color: #000000; }
+.btn-continue-action { background-color: #000000; color: #ffffff; border: 1px solid #000000; }
+.btn-continue-action:hover { opacity: 0.85; }
+
+
+        /* Responsive Settings */
+        @media (max-width: 850px) {
+            .catalog-layout { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+       <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-icons">
+       <a href="https://www.instagram.com/drapee.hijab" target="_blank">
+       <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-instagram " viewBox="0 0 18 18">
+      <path fill="currentColor" d="M8.77 1.58c2.34 0 2.62.01 3.54.05.86.04 1.32.18 1.63.3.41.17.7.35 1.01.66.3.3.5.6.65 1 .12.32.27.78.3 1.64.05.92.06 1.2.06 3.54s-.01 2.62-.05 3.54a4.79 4.79 0 01-.3 1.63c-.17.41-.35.7-.66 1.01-.3.3-.6.5-1.01.66-.31.12-.77.26-1.63.3-.92.04-1.2.05-3.54.05s-2.62 0-3.55-.05a4.79 4.79 0 01-1.62-.3c-.42-.16-.7-.35-1.01-.66-.31-.3-.5-.6-.66-1a4.87 4.87 0 01-.3-1.64c-.04-.92-.05-1.2-.05-3.54s0-2.62.05-3.54c.04-.86.18-1.32.3-1.63.16-.41.35-.7.66-1.01.3-.3.6-.5 1-.65.32-.12.78-.27 1.63-.3.93-.05 1.2-.06 3.55-.06zm0-1.58C6.39 0 6.09.01 5.15.05c-.93.04-1.57.2-2.13.4-.57.23-1.06.54-1.55 1.02C1 1.96.7 2.45.46 3.02c-.22.56-.37 1.2-.4 2.13C0 6.1 0 6.4 0 8.77s.01 2.68.05 3.61c.04.94.2 1.57.4 2.13.23.58.54 1.07 1.02 1.56.49.48.98.78 1.55 1.01.56.22 1.2.37 2.13.4.94.05 1.24.06 3.62.06 2.39 0 2.68-.01 3.62-.05.93-.04 1.57-.2 2.13-.41a4.27 4.27 0 001.55-1.01c.49-.49.79-.98 1.01-1.56.22-.55.37-1.19.41-2.13.04-.93.05-1.23.05-3.61 0-2.39 0-2.68-.05-3.62a6.47 6.47 0 00-.4-2.13 4.27 4.27 0 00-1.02-1.55A4.35 4.35 0 0014.52.46a6.43 6.43 0 00-2.13-.41A69 69 0 008.77 0z">
+      </path>
+      <path fill="currentColor" d="M8.8 4a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.43a2.92 2.92 0 110-5.85 2.92 2.92 0 010 5.85zM13.43 5a1.05 1.05 0 100-2.1 1.05 1.05 0 000 2.1z">
+      </path>
+      </svg>
+      </a>
+      <a href="https://www.tiktok.com/@drapee.hijab/" target="_blank">
+      <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-tiktok " width="16" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8.02 0H11s-.17 3.82 4.13 4.1v2.95s-2.3.14-4.13-1.26l.03 6.1a5.52 5.52 0 11-5.51-5.52h.77V9.4a2.5 2.5 0 101.76 2.4L8.02 0z" fill="currentColor">
+      </path>
+      </svg>
+      </a> 
+      <a href="mailto:drapeehijab@gmail.com">
+      <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M3.75 5.25L3 6V18L3.75 18.75H20.25L21 18V6L20.25 5.25H3.75ZM4.5 7.6955V17.25H19.5V7.69525L11.9999 14.5136L4.5 7.6955ZM18.3099 6.75H5.68986L11.9999 12.4864L18.3099 6.75Z" fill="#080341"/>
+      </svg>
+      </a>
+    </div>
+    <div class="topbar-center">Shipping In Malaysia</div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+     <div class="nav-left">
+      <a href="index.html">Home</a>
+      <a href="hijab_catalog.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-center">
+      <a href="index.html" class="nav-brand-wrap">
+        <img src="images/drapee-lockup.png" alt="DRAPEÉ" class="nav-brand-logo">
+      </a>
+      <div class="nav-tagline">Handmade Designer Drape</div>
+    </div>
+    <div class="nav-right">
+      <span id="navAuthSlot"></span>
+      
+
+      <a href="guest_checkout.html">
+      <button class="icon-btn cart-icon" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge">0</span>
+      </button>
+      </a>
+    </div>
+  </nav> 
+
+        <!-- Main Product Section Split Columns Area Framework -->
+        <div class="catalog-layout">
+            
+            <!-- LEFT FILTER SIDEBAR SECTION WITH SEARCH INPUT BOX -->
+            <aside class="sidebar">
+                <div>
+                    <h2>Shop By Category</h2>
+                    
+                    <!-- SHORTENED SEARCH FORM WITH EMBEDDED MAGNIFYING GLASS ICON -->
+<form id="searchForm" class="search-form-wrapper">
+    <div class="search-input-container">
+        <input type="text" id="searchInput" placeholder="Search products...">
+        <!-- Button converted strictly into an absolute right-aligned magnifying glass icon component -->
+        <button type="submit" class="search-icon-btn" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+    </div>
+</form>
+
+
+     <!-- The container where the embedded search webpage will appear -->
+    <div id="resultContainer" class="iframe-container">
+        <h3>Search Results:</h3>
+        <iframe id="searchResultFrame" src=""></iframe>
+    </div>
+
+                    <!-- Category Menu Row 1: Bawal -->
+                    <div class="category-block active">
+                        <h3><a href="#">Bawal</a></h3>
+                        <ul class="sub-categories">
+                            <li><a href="#" class="filter-tab active" data-target="bawal-plain-45">Bawal Cotton Plain Bidang 45</a></li>
+                            <li><a href="#" class="filter-tab" data-target="bawal-printed-45">Bawal Cotton Printed Bidang 45</a></li>
+                            <li><a href="#" class="filter-tab" data-target="bawal-plain-50">Bawal Cotton Plain Bidang 50</a></li>
+                            <li><a href="#" class="filter-tab" data-target="bawal-printed-50">Bawal Cotton Printed Bidang 50</a></li>
+                            <li><a href="#" class="filter-tab" data-target="haya-collection">Haya Collection 2026</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Category Menu Row 2: Shawl -->
+                    <div class="category-block">
+                        <h3><a href="#">Shawl</a></h3>
+                        <ul class="sub-categories">
+                            <li><a href="#" class="filter-tab" data-target="shawl-voile-plain">Shawl Cotton Voile Plain</a></li>
+                            <li><a href="#" class="filter-tab" data-target="shawl-voile-printed">Shawl Cotton Voile Printed</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Category Menu Row 3: Inner -->
+                    <div class="category-block">
+                        <h3><a href="#">Inner</a></h3>
+                        <ul class="sub-categories">
+                            <li><a href="#" class="filter-tab" data-target="inner-snowcap">Inner Snowcap</a></li>
+                            <li><a href="#" class="filter-tab" data-target="inner-neck">Inner Neck</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- RIGHT CATALOG DISPLAY AREA -->
+            <main class="catalog-main">
+                <!-- Selection Filter Dropdowns Subheader Row -->
+                <div class="utility-row">
+                    <div class="utility-dropdowns">
+                        <select id="catalog-select-dropdown">
+                            <option value="bawal-plain-45">Bawal Cotton Plain Bidang 45</option>
+                            <option value="bawal-printed-45">Bawal Cotton Printed Bidang 45</option>
+                            <option value="bawal-plain-50">Bawal Cotton Plain Bidang 50</option>
+                            <option value="bawal-printed-50">Bawal Cotton Printed Bidang 50</option>
+                            <option value="haya-collection">Haya Collection 2026</option>
+                            <option value="shawl-voile-plain">Shawl Cotton Voile Plain</option>
+                            <option value="shawl-voile-printed">Shawl Cotton Voile Printed</option>
+                            <option value="inner-snowcap">Inner Snowcap</option>
+                            <option value="inner-neck">Inner Neck</option>
+                        </select>
+                        <select>
+                            <option>Latest</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                        </select>
+                    </div>
+                    <div class="product-count">0 products</div>
+                </div>
+
+                <!-- Products Grid Container -->
+                <div class="product-grid">
+                    
+                    <!-- ========================================== -->
+                    <!-- SECTION 1: BAWAL COTTON PLAIN BIDANG 45 (8 Hijabs) -->
+                    <!-- ========================================== -->
+                    <div class="product-card" data-category="bawal-plain-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/new model bawal cotton plain 1.png" alt="Aspen"></div>
+                            <div class="img-flat"><img src="images/new bawal cotton plainn 1.png" alt="Aspen Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 45 - Coffee 01</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Product Item Card 2 (Isla) -->
+                    <div class="product-card" data-category="bawal-plain-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal cotton plain 2.png" alt="Isla"></div>
+                            <div class="img-flat"><img src="images/new bawal cotton plain (45) 2.png" alt="Isla Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 45 - Dusty Purple 02</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Product Item Card 3 (Rosalie) -->
+                    <div class="product-card" data-category="bawal-plain-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal plain (45) 3.png" alt="Rosalie"></div>
+                            <div class="img-flat"><img src="images/new bawal cotton plain (45) 3.png" alt="Rosalie Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 45 - Olive 03</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Product Item Card 4 (Bianca) -->
+                    <div class="product-card" data-category="bawal-plain-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal plain (45) 4.png" alt="Bianca"></div>
+                            <div class="img-flat"><img src="images/new bawal cotton plain (45) 4.png" alt="Bianca Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 45 - Sky Blue 04</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Product Item Card 5 (Aria) -->
+                    <div class="product-card" data-category="bawal-plain-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal cotton (45) 5.png" alt="Aria"></div>
+                            <div class="img-flat"><img src="images/bawal cotton (45) 5.png" alt="Aria Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 45 - Walnut 05</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Product Item Card 6 (Dahlia) -->
+                    <div class="product-card" data-category="bawal-plain-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal cotton (45) 6.png" alt="Dahlia"></div>
+                            <div class="img-flat"><img src="images/bawal cotton plain (45) 6.png" alt="Dahlia Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 45 - Pastel Green 06</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Product Item Card 7 (Freesia) -->
+                    <div class="product-card" data-category="bawal-plain-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal cotton (45) 7.jpg" alt="Freesia"></div>
+                            <div class="img-flat"><img src="images/bawal cotton plain (45) 7.png" alt="Freesia Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 45 - Cocoa 07</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Product Item Card 8 (Iris) -->
+                    <div class="product-card" data-category="bawal-plain-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal cotton (45) 8.png" alt="Iris"></div>
+                            <div class="img-flat"><img src="images/bawal cotton plain (45) 8.png" alt="Iris Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 45 - Baby Pink 08</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- ========================================== -->
+                    <!-- SECTION 2: BAWAL COTTON PRINTED BIDANG 45 (8 Hijabs) -->
+                    <!-- ========================================== -->
+                    <div class="product-card" data-category="bawal-printed-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/tudung bawal printed 2.png" alt="Aspen"></div>
+                            <div class="img-flat"><img src="images/bawal printed 2.png" alt="Aspen Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 45 - Aspen 01</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-printed-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/new model bawal printed 1.webp" alt="Isla"></div>
+                            <div class="img-flat"><img src="images/bawal printed 1.webp" alt="Isla Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 45 - Isla 02</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-printed-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal printed 3.webp" alt="Rosalie"></div>
+                            <div class="img-flat"><img src="images/bawal printed 3.webp" alt="Rosalie Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 45 - Rosalie 03</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-printed-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal printed 4.webp" alt="Bianca"></div>
+                            <div class="img-flat"><img src="images/bawal printed 4.webp" alt="Bianca Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 45 - Bianca 04</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-printed-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/new model bawal printed 5.png" alt="Aria"></div>
+                            <div class="img-flat"><img src="images/new bawal printed 5.png" alt="Aria Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 45 - Aria 05</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-printed-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal printed 6.webp" alt="Dahlia"></div>
+                            <div class="img-flat"><img src="images/bawal printed 6.webp" alt="Dahlia Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 45 - Dahlia 06</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-printed-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal printed 7.webp" alt="Freesia"></div>
+                            <div class="img-flat"><img src="images/bawal printed 7.webp" alt="Freesia Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 45 - Freesia 07</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-printed-45">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal printed 8.webp" alt="Iris"></div>
+                            <div class="img-flat"><img src="images/bawal printed 8.webp" alt="Iris Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 45 - Iris 08</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- ========================================== -->
+                    <!-- SECTION 3: BAWAL COTTON PLAIN BIDANG 50 (8 Hijabs) -->
+                    <!-- ========================================== -->
+                    <div class="product-card" data-category="bawal-plain-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal plain (50) 1.webp" alt="Aspen"></div>
+                            <div class="img-flat"><img src="images/bawal plain (50) 1.webp" alt="Aspen Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 50 - Nude 01</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-plain-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal plain (50) 2.png" alt="Isla"></div>
+                            <div class="img-flat"><img src="images/bawal plain (50) 2.webp" alt="Isla Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 50 - dark chocolate 02</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-plain-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal plain (50) 3.png" alt="Rosalie"></div>
+                            <div class="img-flat"><img src="images/bawal plain (50) 3.webp" alt="Rosalie Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 50 - Grey 03</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-plain-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal plain (50) 8.png" alt="Bianca"></div>
+                            <div class="img-flat"><img src="images/bawal plain (50) 8.webp" alt="Bianca Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 50 - Black 04</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-plain-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal plain (50) 4.png" alt="Aria"></div>
+                            <div class="img-flat"><img src="images/bawal plain (50) 4.webp" alt="Aria Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 50 - Pink 05</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-plain-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal plain (50) 5.png" alt="Dahlia"></div>
+                            <div class="img-flat"><img src="images/bawal plain (50) 5.webp" alt="Dahlia Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 50 - Lavender 06</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-plain-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal plain (50) 6.png" alt="Freesia"></div>
+                            <div class="img-flat"><img src="images/bawal plain (50) 6.webp" alt="Freesia Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 50 - Maroon 07</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-plain-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal plain (50) 7.jpg" alt="Iris"></div>
+                            <div class="img-flat"><img src="images/bawal plain (50) 7.webp" alt="Iris Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Plain 50 - Thurqoise 08</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- ========================================== -->
+                    <!-- SECTION 4: BAWAL COTTON PRINTED BIDANG 50 (8 Hijabs) -->
+                    <!-- ========================================== -->
+                    <div class="product-card" data-category="bawal-printed-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal printed (50) 1.jpg" alt="Aspen"></div>
+                            <div class="img-flat"><img src="images/bawal printed (50) 1.jpg" alt="Aspen Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 50 - Dalila 01</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-printed-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal printed (50) 2.jpg" alt="Isla"></div>
+                            <div class="img-flat"><img src="images/bawal printed (50) 2.jpg" alt="Isla Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 50 - Raisa 02</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-printed-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal printed (50) 3.jpg" alt="Rosalie"></div>
+                            <div class="img-flat"><img src="images/bawal printed (50) 3.jpg" alt="Rosalie Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 50 - Hana 03</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-printed-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal printed (50) 4.jpg" alt="Bianca"></div>
+                            <div class="img-flat"><img src="images/bawal printed (50) 4.jpg" alt="Bianca Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 50 - Husna 04</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-printed-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal printed (50) 5.jpg" alt="Aria"></div>
+                            <div class="img-flat"><img src="images/bawal printed (50) 5.jpg" alt="Aria Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 50 - Nayla 05</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-printed-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal printed (50) 6.jpg" alt="Dahlia"></div>
+                            <div class="img-flat"><img src="images/bawal printed (50) 6.jpg" alt="Dahlia Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 50 - Naura 06</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-printed-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal printed (50) 7.jpg" alt="Freesia"></div>
+                            <div class="img-flat"><img src="images/bawal printed (50) 7.jpg" alt="Freesia Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 50 - Tasneem 07</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="bawal-printed-50">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model bawal printed (50) 8.jpg" alt="Iris"></div>
+                            <div class="img-flat"><img src="images/bawal printed (50) 8.jpg" alt="Iris Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Printed 50 - Airis 08</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+
+                    <!-- ========================================== -->
+                    <!-- SECTION 5: HAYA COLLECTION 2026 (5 Hijabs) -->
+                    <!-- ========================================== -->
+                    <div class="product-card" data-category="haya-collection">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/lilies bawal.jpeg" alt="Lilies"></div>
+                            <div class="img-flat"><img src="images/bawal corak.jpg" alt="Lilies Bawal"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Haya Collection - Lilies Bawal</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="haya-collection">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/Rose Bawal.jpeg" alt="Rose"></div>
+                            <div class="img-flat"><img src="images/bawal corak 2.jpg" alt="Rose Bawal"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Haya Collection - Rose Bawal</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="haya-collection">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/Fleur Bawal.jpeg" alt="Fleur"></div>
+                            <div class="img-flat"><img src="images/bawal corak 3.jpg" alt="Fleur Bawal"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Haya Collection - Fleur Bawal</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="haya-collection">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/Mawar Bawal.jpeg" alt="Mawar"></div>
+                            <div class="img-flat"><img src="images/bawal corak 4.jpg" alt="Mawar Bawal"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Haya Collection - Mawar Bawal</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                        <div class="product-card" data-category="haya-collection">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/Sejora Bawal.jpeg" alt="Sejora"></div>
+                            <div class="img-flat"><img src="images/Sejora bawal 2.jpeg" alt="Sejora Bawal"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Haya Collection - Sejora Bawal</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                     <!-- ========================================== -->
+                    <!-- SECTION 6: SHAWL COTTON VOILE PLAIN (8 Hijabs) -->
+                    <!-- ========================================== -->
+                    <div class="product-card" data-category="shawl-voile-plain">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl plain 1.jpg" alt="Aspen"></div>
+                            <div class="img-flat"><img src="images/shawl plain 1.webp" alt="Aspen Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Plain - Murni 01</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="shawl-voile-plain">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl plain 2.jpg" alt="Isla"></div>
+                            <div class="img-flat"><img src="images/shawl plain 2.webp" alt="Isla Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Plain - Irma 02</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="shawl-voile-plain">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl plain 3.jpg" alt="Rosalie"></div>
+                            <div class="img-flat"><img src="images/shawl plain 3.webp" alt="Rosalie Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Plain - Rossie 03</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="shawl-voile-plain">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl plain 4.jpg" alt="Bianca"></div>
+                            <div class="img-flat"><img src="images/shawl plain 4.webp" alt="Bianca Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Plain - Rossa 04</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="shawl-voile-plain">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl plain 5.jpg" alt="Aria"></div>
+                            <div class="img-flat"><img src="images/shawl plain 5.webp" alt="Aria Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Plain - Arina 05</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="shawl-voile-plain">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl plain 6.jpg" alt="Dahlia"></div>
+                            <div class="img-flat"><img src="images/shawl plain 6.webp" alt="Dahlia Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Plain - Darya 06</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="shawl-voile-plain">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl plain 7.jpg" alt="Freesia"></div>
+                            <div class="img-flat"><img src="images/shawl plain 7.webp" alt="Freesia Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Plain - Fariha 07</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="shawl-voile-plain">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl plain 8.jpg" alt="Iris"></div>
+                            <div class="img-flat"><img src="images/shawl plain 8.webp" alt="Iris Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Plain - Salina 08</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- ========================================== -->
+                    <!-- SECTION 7: SHAWL COTTON VOILE PRINTED (8 Hijabs) -->
+                    <!-- ========================================== -->
+                    <div class="product-card" data-category="shawl-voile-printed">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl printed 1.jpg" alt="Aspen"></div>
+                            <div class="img-flat"><img src="images/shawl printed 1.jpg" alt="Aspen Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Printed - Brandyrose 01</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="shawl-voile-printed">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl printed 2.jpg" alt="Isla"></div>
+                            <div class="img-flat"><img src="images/shawl printed 2.jpg" alt="Isla Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Printed - Burgundy 02</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="shawl-voile-printed">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl printed 3.jpg" alt="Rosalie"></div>
+                            <div class="img-flat"><img src="images/shawl printed 3.jpg" alt="Rosalie Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Printed - Charcoal 03</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="shawl-voile-printed">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl printed 4.jpg" alt="Bianca"></div>
+                            <div class="img-flat"><img src="images/shawl printed 4.jpg" alt="Bianca Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Printed - Lavender 04</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="shawl-voile-printed">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl printed 5.jpg" alt="Aria"></div>
+                            <div class="img-flat"><img src="images/shawl printed 5.jpg" alt="Aria Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Printed - Mossy 05</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="shawl-voile-printed">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl printed 6.jpg" alt="Dahlia"></div>
+                            <div class="img-flat"><img src="images/shawl printed 6.jpg" alt="Dahlia Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Printed - Ocean 06</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="shawl-voile-printed">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl printed 7.jpg" alt="Freesia"></div>
+                            <div class="img-flat"><img src="images/shawl printed 7.jpg" alt="Freesia Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Printed - Pink 07</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="shawl-voile-printed">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model shawl printed 8.png" alt="Iris"></div>
+                            <div class="img-flat"><img src="images/shawl printed 8.jpg" alt="Iris Flat"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Voile Printed - Asyen 08</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- ========================================== -->
+                    <!-- SECTION 9: INNER SNOWCAP (2 Products)      -->
+                    <!-- ========================================== -->
+                    <div class="product-card" data-category="inner-snowcap">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model snowcap 1.webp" alt="Inner Snowcap View 1"></div>
+                            <div class="img-flat"><img src="images/inner snowcap 1.webp" alt="Inner Snowcap Flat 1"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Inner - Snowcap Premium  01</h3>
+                            <div class="price-box"><span class="price-new">RM 19.00</span><span class="price-old">RM 25.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="inner-snowcap">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model inner snowcap 2.webp" alt="Inner Snowcap View 2"></div>
+                            <div class="img-flat"><img src="images/inner snowcap 2.webp" alt="Inner Snowcap Flat 2"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Inner - Snowcap Premium 02</h3>
+                            <div class="price-box"><span class="price-new">RM 19.00</span><span class="price-old">RM 25.00</span></div>
+                        </div>
+                    </div>
+
+                    <!-- ========================================== -->
+                    <!-- SECTION 10: INNER NECK (2 Products)        -->
+                    <!-- ========================================== -->
+                    <div class="product-card" data-category="inner-neck">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model innerneck.webp" alt="Inner Neck View 1"></div>
+                            <div class="img-flat"><img src="images/innerneck.webp" alt="Inner Neck Flat 1"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Inner - Comfort Neck 01</h3>
+                            <div class="price-box"><span class="price-new">RM 22.00</span><span class="price-old">RM 28.00</span></div>
+                        </div>
+                    </div>
+
+                    <div class="product-card" data-category="inner-neck">
+                        <div class="badge-sale">31%<br><span>OFF</span></div>
+                        <div class="img-container">
+                            <div class="img-model"><img src="images/model innerneck 2.webp" alt="Inner Neck View 2"></div>
+                            <div class="img-flat"><img src="images/innerneck 2.webp" alt="Inner Neck Flat 2"></div>
+                            <div class="sale-strip">Sale ! Sale !</div>
+                            <div class="view-product-overlay">View Product</div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Inner - Comfort Neck 02</h3>
+                            <div class="price-box"><span class="price-new">RM 49.00</span><span class="price-old">RM 69.00</span></div>
+                        </div>
+                    </div>
+
+                </div> <!-- End of .product-grid -->
+            </main> <!-- End of .catalog-main -->
+        </div> <!-- End of .catalog-layout -->
+    </div> <!-- End of .container -->
+
+          <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">/DRAPEÉ</div>
+        <p class="footer-desc">A Collection Crafted for Every Chapter of Your Story</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html" target="_blank">Home</a></li>
+          <li><a href="about.html" target="_blank">About Us</a></li>
+          <li><a href="hijab_catalog.html" target="_self">Shop</a></li>
+          <li><a href="contact.html" target="_blank">Contact</a></li>
+        </ul>
+        <br>
+        <h4>Social Media</h4>
+         <ul>
+          <li><a href="https://www.instagram.com/drapee.hijab/" target="_blank">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@drapee.hijab" target="_blank">TikTok</a></li>
+          <li><a href="mailto:drapeehijab@gmail.com">E-mail</a></li>
+        </ul>
+      </div>
+      
+
+    
+     <div class="footer-map">
+        <h4>Find Us</h4>
+        <div class="footer-map-frame">
+          <img src="images/malaysia-map_new.jpg" usemap="#footer-location-map" alt="Map showing DRAPEÉ's location" sizes="100%">
+          <map name="footer-location-map">
+            <area target="_blank" alt="Drapee Hijab Store in Sunway Pyramid" title="Drapee Hijab Store in Sunway Pyramid" href="https://www.sunwaypyramid.com/" coords="113,209,122,212,132,213,145,213,145,222,149,236,156,240,149,248,134,251,127,240,120,232,112,217" shape="poly">
+          </map>
+        </div>
+        <p>--Click on Selangor--</p><p class="footer-map-caption">Visit us at <a href="https://www.sunwaypyramid.com/" target="_blank">Sunway Pyramid</a>, Selangor</p>
+      </div>
+    </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 DRAPEÉ HIJAB. All rights reserved.</span>
+            <span>Privacy · Terms</span>
+        </div>
+
+        <!-- SITE META / ASSIGNMENT DISCLAIMER -->
+        <div class="footer-meta">
+            <strong>Created:</strong> 11 September 2025 &nbsp;|&nbsp; <strong>Last updated:</strong> <span id="last-updated-catalog"></span><br/>
+            Disclaimer: this website's layout and design are used purely as a learning/template reference, adapted with permission-style acknowledgement from the visual style of Hanami, Alhumaira, TopHijab, Dreamyza and Tudungpeople. All product names, photos and brand marks belong to their respective owners.
+        </div>
+    </footer>
+
+    
+   <!-- TOP HIJAB ADD TO BAG CONFIRMATION MODAL POPUP (VERSI BERSIH & TEPAT) -->
+<div id="addToBagModal" class="bag-modal-overlay">
+    <div class="bag-modal-container">
+        <!-- AYAT STATUS TELAH DIUBAH SEBIJIK MACAM GAMBAR RUJUKAN TOP HIJAB -->
+        <h2 class="bag-modal-status-title">Item added to your bag.</h2>
+        
+        <div class="bag-modal-content-grid">
+            <!-- Kotak Imej Kiri -->
+            <div class="bag-modal-image-box">
+                <img id="modal-bag-product-img" src="" alt="Added Product Display">
+            </div>
+            
+            <!-- Kotak Maklumat & Butang Navigasi Kanan -->
+            <div class="bag-modal-info-box">
+                <h3 id="modal-bag-product-title" class="bag-modal-product-name">LOADING...</h3>
+                
+                <div class="bag-modal-price-row">
+                    <span id="modal-bag-price-new" class="bag-modal-price-current">RM 0.00</span>
+                    <span id="modal-bag-price-old" class="bag-modal-price-original">RM 0.00</span>
+                </div>
+                
+                <div class="bag-modal-action-buttons">
+                    <button class="btn-bag-modal btn-checkout-action" onclick="goToCheckoutPage()">Checkout</button>
+                    <button class="btn-bag-modal btn-continue-action" onclick="closeAddToBagModal()">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="auth.js"></script>
+    <!-- ========================================== -->
+    <!-- 3. MASTER INTEGRATED CONTROL SCRIPTS -->
+    <!-- ========================================== -->
+    <script>
+                // Search Form submission script (Fixed to filter local Drapeé Hijab catalog)
+        document.getElementById('searchForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            
+            // 1. Capture the input value typed by the user and convert to uppercase
+            const query = document.getElementById('searchInput').value.toUpperCase().trim();
+            const productCards = document.querySelectorAll('.product-card');
+            let matchCount = 0;
+            
+            if (query !== "") {
+                productCards.forEach(card => {
+                    // Extract the text content from each product title inside the catalog
+                    const titleText = card.querySelector('.product-title')?.innerText.toUpperCase() || "";
+                    
+                    // 2. Local Filtering: Check if the title text matches the searched query
+                    if (titleText.includes(query)) {
+                        card.style.display = "block"; // Show matching cards
+                        matchCount++;
+                    } else {
+                        card.style.display = "none";  // Hide non-matching cards
+                    }
+                });
+
+                // Optional: Provide feedback if no custom hijab variations are found
+                if (matchCount === 0) {
+                    alert("No matching products found in the catalog.");
+                    // Reset catalog view so items don't stay hidden blank
+                    productCards.forEach(card => card.style.display = "block");
+                }
+                
+                // Hide your old iframe result container completely since it's no longer needed
+                const oldContainer = document.getElementById('resultContainer');
+                if (oldContainer) {
+                    oldContainer.style.display = "none";
+                }
+            } else {
+                alert("Please type something to search.");
+                // Restore all items if user submits an empty search string value
+                productCards.forEach(card => card.style.display = "block");
+            }
+        });
+
+    
+        // Sidebar Menu Drawer Toggles script
+        document.querySelectorAll('.category-block h3').forEach(header => {
+            header.style.cursor = 'pointer';
+            header.addEventListener('click', (e) => {
+                e.preventDefault();
+                const parent = header.parentElement;
+                
+                document.querySelectorAll('.category-block').forEach(block => {
+                    if (block !== parent) block.classList.remove('active');
+                });
+                
+                parent.classList.toggle('active');
+            });
+        });
+
+        // Collection Categories Grid Layout filter script
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const productCards = document.querySelectorAll('.product-card');
+        const selectDropdown = document.getElementById('catalog-select-dropdown');
+        const totalCountText = document.querySelector('.product-count');
+
+        function filterCatalog(targetCategory) {
+            let matchingProductCounter = 0;
+
+            productCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+
+                if (targetCategory === cardCategory) {
+                    card.style.display = 'flex'; 
+                    matchingProductCounter++;
+                } else {
+                    card.style.display = 'none';  
+                }
+            });
+
+            if (totalCountText) {
+                totalCountText.textContent = `${matchingProductCounter} products`;
+            }
+
+            if (selectDropdown) {
+                selectDropdown.value = targetCategory;
+            }
+        }
+
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                e.preventDefault();
+                filterTabs.forEach(t => t.classList.remove('active'));
+                                tab.classList.add('active');
+
+                const chosenCategory = tab.getAttribute('data-target');
+                filterCatalog(chosenCategory);
+            });
+        });
+
+        if (selectDropdown) {
+            selectDropdown.addEventListener('change', (e) => {
+                const chosenValue = e.target.value;
+
+                filterTabs.forEach(t => {
+                    t.classList.remove('active');
+                    if (t.getAttribute('data-target') === chosenValue) {
+                        t.classList.add('active');
+                    }
+                });
+
+                filterCatalog(chosenValue);
+            });
+        }
+
+        // ==========================================
+        // 4. AUTOMATED DRAPEE SIDE DRAWER PANEL
+        // ==========================================
+        document.addEventListener("DOMContentLoaded", function() {
+            const products = document.querySelectorAll('.product-card');
+
+            products.forEach(card => {
+                const overlay = card.querySelector('.view-product-overlay');
+                
+                if (overlay) {
+                    overlay.style.cursor = 'pointer';
+
+                    overlay.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        e.stopPropagation(); // Prevents layout interference
+
+                        // Extract text values safely from clicked card item context
+                        const fullTitle = card.querySelector('.product-title')?.innerText || "Premium Hijab Series";
+                        const priceNew = card.querySelector('.price-new')?.innerText || "RM 49.00";
+                        const priceOld = card.querySelector('.price-old')?.innerText || "RM 69.00";
+                        const imgPath = card.querySelector('.img-flat img')?.getAttribute('src') || "";
+
+                        // Inject parameter values into your side drawer container view layout nodes
+                        const drawerTitle = document.getElementById('drawer-product-title');
+                        const drawerNewPrice = document.getElementById('drawer-price-new');
+                        const drawerOldPrice = document.getElementById('drawer-price-old');
+                        const drawerImg = document.getElementById('drawer-preview-img');
+
+                        if (drawerTitle) drawerTitle.innerText = fullTitle;
+                        if (drawerNewPrice) drawerNewPrice.innerText = priceNew;
+                        if (drawerOldPrice) drawerOldPrice.innerText = priceOld;
+                        if (drawerImg) drawerImg.src = imgPath;
+
+                        // Open Side Drawer smoothly by toggling the CSS helper class
+                        const drawerPanel = document.getElementById('quickViewDrawer');
+                        if (drawerPanel) {
+                            drawerPanel.classList.add('open');
+                        }
+                    });
+                }
+            });
+
+            // Close when clicking outside of the active sidebar boundary box panel container
+            const quickViewDrawer = document.getElementById('quickViewDrawer');
+            if (quickViewDrawer) {
+                quickViewDrawer.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        closeDrawer();
+                    }
+                });
+            }
+        });
+
+        function closeDrawer() {
+            const drawerPanel = document.getElementById('quickViewDrawer');
+            if (drawerPanel) {
+                drawerPanel.classList.remove('open');
+            }
+        }
+
+        // Run filter automatically for default category link items configuration setup 
+        document.querySelector('.filter-tab.active')?.click();
+
+        // ==========================================
+// DIRECT ROUTING TO ORDER PAGE (OPEN IN NEW WINDOW)
+// ==========================================
+document.addEventListener("DOMContentLoaded", function() {
+    const products = document.querySelectorAll('.product-card');
+
+    products.forEach(card => {
+        const overlay = card.querySelector('.view-product-overlay');
+        if (overlay) {
+            overlay.style.cursor = 'pointer';
+            overlay.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const fullTitle = card.querySelector('.product-title')?.innerText || "Premium Hijab";
+                const priceNew = card.querySelector('.price-new')?.innerText || "49.00";
+                const priceOld = card.querySelector('.price-old')?.innerText || "69.00";
+                
+                // MENGAMBIL KEDUA GAMBAR DARI PRODUK YANG DIKLIK
+                const modelImgPath = card.querySelector('.img-model img')?.getAttribute('src') || "";
+                const flatImgPath = card.querySelector('.img-flat img')?.getAttribute('src') || "";
+
+                const cleanedPriceNew = priceNew.replace(/[^\d.]/g, '');
+                const cleanedPriceOld = priceOld.replace(/[^\d.]/g, '');
+
+                const pName = encodeURIComponent(fullTitle);
+                const pPriceNew = encodeURIComponent(cleanedPriceNew);
+                const pPriceOld = encodeURIComponent(cleanedPriceOld);
+                const pModelImg = encodeURIComponent(modelImgPath);
+                const pFlatImg = encodeURIComponent(flatImgPath);
+
+                // Replace the previous window.open line with this:
+                window.location.href = `hijab_order.html?product=${pName}&price=${pPriceNew}&oldprice=${pPriceOld}&image=${pModelImg}&flatimage=${pFlatImg}`;
+
+            });
+        }
+    });
+});
+        // ========================================================================
+    // ENGINE MODAL POPUP ADD TO BAG (MENYALAKAN DUA BUTANG SECARA DINAMIK)
+    // ========================================================================
+    function triggerAddToBagModal() {
+        // Ambil data produk Drapee Hijab yang sedang dibuka aktif pada skrin anda
+        const activeTitle = document.getElementById('order-title')?.innerText || "Premium Scarf";
+        const activePriceNew = document.getElementById('order-price-new')?.innerText || "RM 0.00";
+        const activePriceOld = document.getElementById('order-price-old')?.innerText || "RM 0.00";
+        const activeModelImg = document.getElementById('order-model-img')?.getAttribute('src') || "";
+
+        // Salin maklumat tersebut masuk ke dalam slot modal popup secara automatik
+        const modalTitleNode = document.getElementById('modal-bag-product-title');
+        if (modalTitleNode) {
+            modalTitleNode.innerText = activeTitle.replace(/\n/g, ' - ');
+        }
+        
+        document.getElementById('modal-bag-price-new').innerText = activePriceNew;
+        document.getElementById('modal-bag-price-old').innerText = activePriceOld;
+        
+        const modalImgNode = document.getElementById('modal-bag-product-img');
+        if (modalImgNode) {
+            modalImgNode.src = activeModelImg;
+        }
+
+        // Tampilkan boks putih popup di depan skrin tengah
+        const targetModal = document.getElementById('addToBagModal');
+        if (targetModal) {
+            targetModal.classList.add('active');
+        }
+    }
+
+    // Fungsi menutup semula tetingkap timbul
+    function closeAddToBagModal() {
+        const targetModal = document.getElementById('addToBagModal');
+        if (targetModal) {
+            targetModal.classList.remove('active');
+        }
+        window.location.href = "hijab_catalog.html"; // Bawa pulang ke halaman katalog
+    }
+
+    // Fungsi butang Checkout menghantar data lengkap pembelian ke halaman checkout
+    function goToCheckoutPage() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const product = urlParams.get('product') || '';
+        const price = urlParams.get('price') || '';
+        const oldprice = urlParams.get('oldprice') || '';
+        const modelImage = urlParams.get('image') || '';
+        const flatImage = urlParams.get('flatimage') || '';
+        const selectedQty = document.getElementById('qty-input-value')?.value || "1";
+
+        const pName = encodeURIComponent(product);
+        const pPrice = encodeURIComponent(price);
+        const pOldPrice = encodeURIComponent(oldprice);
+        const pModelImg = encodeURIComponent(modelImage);
+        const pFlatImg = encodeURIComponent(flatImage);
+        const pQty = encodeURIComponent(selectedQty);
+
+        window.location.href = `guest_checkout.html?product=${pName}&price=${pPrice}&oldprice=${pOldPrice}&image=${pModelImg}&flatimage=${pFlatImg}&qty=${pQty}`;
+    }
+
+    </script>
+
+    <script>
+        // ==========================================
+        // GAMBAR YANG ROSAK / TAK JUMPA -> PLACEHOLDER KEMAS
+        // (Kod routing ke hijab_order.html tetap ambil src asal;
+        // ini cuma elak ikon "broken image" bila fail imej hilang)
+        // ==========================================
+        const noPhotoPlaceholder = "data:image/svg+xml;utf8," + encodeURIComponent(
+            "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='500'>" +
+            "<rect width='100%' height='100%' fill='%23f2eeeb'/>" +
+            "<text x='50%' y='50%' font-family='Arial' font-size='20' fill='%237c7672' text-anchor='middle' dominant-baseline='middle'>No Photo</text>" +
+            "</svg>"
+        );
+
+        document.querySelectorAll('.img-model img, .img-flat img').forEach(function (img) {
+            img.addEventListener('error', function handleImgError() {
+                this.removeEventListener('error', handleImgError);
+                this.src = noPhotoPlaceholder;
+            });
+        });
+    </script>
+
+    <script>
+        (function () {
+            var modified = new Date(document.lastModified);
+            var formatted = modified.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+            var el = document.getElementById('last-updated-catalog');
+            if (el) { el.textContent = formatted; }
+        })();
+    </script>
+
+   
+
+   
+</body>
+</html>
+
+
+
+
+
+

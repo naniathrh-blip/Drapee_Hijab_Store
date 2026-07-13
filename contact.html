@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>/DRAPEÉ — Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+
+    /* ── TAN ACCENT BAR ── */
+    .accent-bar {
+      height: 80px;
+      background: var(--warm-white);
+    }
+
+    /* ── CONTACT HERO ── */
+     .contact-hero {
+      display: grid;
+      grid-template-columns: 1fr 0.8fr;
+      gap: 0;
+      max-width: 1000px;
+      margin: 40px auto 80px;
+      position: relative;
+      box-shadow: 0 4px 32px rgba(26,39,68,0.10);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+ 
+    /* Left: form card */
+    .contact-card {
+      background: var(--warm-white);
+      padding: 40px 44px 36px;
+    }
+    .contact-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .contact-desc {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-mid);
+      margin-bottom: 24px;
+      max-width: 380px;
+    }
+
+    /* Form */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label {
+      font-size: 11px;
+      color: var(--text-dark);
+      letter-spacing: 0.04em;
+    }
+    .form-group label span { color: #b5503a; }
+    .form-group input,
+    .form-group textarea {
+      border: 1px solid #d0cfc8;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      background: white;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color: var(--navy); }
+    .form-group textarea {
+      height: 120px;
+    }
+    .form-group textarea::placeholder { color: var(--text-light); font-size: 12px; }
+
+    .btn-submit {
+      width: 100%;
+      background: burlywood;
+      color: brown;
+      border: none;
+      padding: 16px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.25s;
+      margin-top: 4px;
+    }
+    .btn-submit:hover { background: var(--navy-deep); }
+
+    /* Right: image */
+    .contact-image {
+      overflow: hidden;
+    }
+    .contact-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ── STOCKISTS ── */
+      .stockists {
+      padding: 80px 48px 60px;
+      background: var(--warm-white);
+    }
+    .stockists-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .stores-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid #d8d5cf;
+    }
+    .store-card {
+      padding: 36px 24px;
+      border-right: 1px solid #d8d5cf;
+      text-align: center;
+    }
+    .store-card:last-child { border-right: none; }
+    .store-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .store-address {
+      font-size: 12px;
+      line-height: 1.8;
+      color: var(--text-mid);
+    }
+
+    /* success message */
+    .success-msg {
+      display: none;
+      background: #eaf4ee;
+      border: 1px solid #b2d8bc;
+      color: #2d6a4f;
+      font-size: 12px;
+      padding: 12px 16px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+      /* error message */
+    .error-msg {
+      display: none;
+      background: #fbeaea;
+      border: 1px solid #e3b2b2;
+      color: #a13d3d;
+      font-size: 12px;
+      padding: 12px 16px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+  </style>
+</head>
+<body>
+
+   <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-icons">
+      <a href="https://www.instagram.com/drapee.hijab" target="_blank">
+       <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-instagram " viewBox="0 0 18 18">
+      <path fill="currentColor" d="M8.77 1.58c2.34 0 2.62.01 3.54.05.86.04 1.32.18 1.63.3.41.17.7.35 1.01.66.3.3.5.6.65 1 .12.32.27.78.3 1.64.05.92.06 1.2.06 3.54s-.01 2.62-.05 3.54a4.79 4.79 0 01-.3 1.63c-.17.41-.35.7-.66 1.01-.3.3-.6.5-1.01.66-.31.12-.77.26-1.63.3-.92.04-1.2.05-3.54.05s-2.62 0-3.55-.05a4.79 4.79 0 01-1.62-.3c-.42-.16-.7-.35-1.01-.66-.31-.3-.5-.6-.66-1a4.87 4.87 0 01-.3-1.64c-.04-.92-.05-1.2-.05-3.54s0-2.62.05-3.54c.04-.86.18-1.32.3-1.63.16-.41.35-.7.66-1.01.3-.3.6-.5 1-.65.32-.12.78-.27 1.63-.3.93-.05 1.2-.06 3.55-.06zm0-1.58C6.39 0 6.09.01 5.15.05c-.93.04-1.57.2-2.13.4-.57.23-1.06.54-1.55 1.02C1 1.96.7 2.45.46 3.02c-.22.56-.37 1.2-.4 2.13C0 6.1 0 6.4 0 8.77s.01 2.68.05 3.61c.04.94.2 1.57.4 2.13.23.58.54 1.07 1.02 1.56.49.48.98.78 1.55 1.01.56.22 1.2.37 2.13.4.94.05 1.24.06 3.62.06 2.39 0 2.68-.01 3.62-.05.93-.04 1.57-.2 2.13-.41a4.27 4.27 0 001.55-1.01c.49-.49.79-.98 1.01-1.56.22-.55.37-1.19.41-2.13.04-.93.05-1.23.05-3.61 0-2.39 0-2.68-.05-3.62a6.47 6.47 0 00-.4-2.13 4.27 4.27 0 00-1.02-1.55A4.35 4.35 0 0014.52.46a6.43 6.43 0 00-2.13-.41A69 69 0 008.77 0z">
+      </path>
+      <path fill="currentColor" d="M8.8 4a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.43a2.92 2.92 0 110-5.85 2.92 2.92 0 010 5.85zM13.43 5a1.05 1.05 0 100-2.1 1.05 1.05 0 000 2.1z">
+      </path>
+      </svg>
+      </a>
+      <a href="https://www.tiktok.com/@drapee.hijab/" target="_blank">
+      <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-tiktok " width="16" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8.02 0H11s-.17 3.82 4.13 4.1v2.95s-2.3.14-4.13-1.26l.03 6.1a5.52 5.52 0 11-5.51-5.52h.77V9.4a2.5 2.5 0 101.76 2.4L8.02 0z" fill="currentColor">
+      </path>
+      </svg>
+      </a>
+      <a href="mailto:drapeehijab@gmail.com">
+      <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M3.75 5.25L3 6V18L3.75 18.75H20.25L21 18V6L20.25 5.25H3.75ZM4.5 7.6955V17.25H19.5V7.69525L11.9999 14.5136L4.5 7.6955ZM18.3099 6.75H5.68986L11.9999 12.4864L18.3099 6.75Z" fill="#080341"/>
+      </svg>
+      </a>
+
+    </div>
+    <div class="topbar-center">Shipping In Malaysia</div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+     <div class="nav-left">
+      <a href="index.html">Home</a>
+      <a href="hijab_catalog.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-center">
+      <a href="index.html" class="nav-brand-wrap">
+        <img src="images/drapee-lockup.png" alt="DRAPEÉ" class="nav-brand-logo">
+      </a>
+      <div class="nav-tagline">Handmade Designer Drape</div>
+    </div>
+    <div class="nav-right">
+      <span id="navAuthSlot"></span>
+
+      <a href="guest_checkout.html">
+      <button class="icon-btn cart-icon" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge">0</span>
+      </button>
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- TAN ACCENT BAR -->
+  <div class="accent-bar"></div>
+
+  <!-- CONTACT HERO -->
+  <div class="contact-hero">
+
+    <!-- Form card -->
+     <div class="contact-card">
+      <h1 class="contact-title">Contact Us</h1>
+      <p class="contact-desc">
+        We'd love to hear from you. Whether it's a question about fabric, a custom order, or simply a note for someone special — reach out and we'll reply as soon as possible.
+      </p>
+ 
+      <form id="contactForm" action="https://formspree.io/f/xaqrwpwr" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First name <span>*</span></label>
+            <input type="text" id="fname" name="First Name" placeholder="" required />
+          </div>
+          <div class="form-group">
+            <label>Last name <span>*</span></label>
+            <input type="text" id="lname" name="Last Name" placeholder="" required />
+          </div>
+        </div>
+ 
+        <div class="form-group">
+          <label>Email <span>*</span></label>
+          <input type="email" id="email" name="Email" placeholder="" required />
+        </div>
+ 
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="message" name="Message" placeholder="Type your message here…"></textarea>
+        </div>
+ 
+        <button class="btn-submit" type="submit">Submit</button>
+        <div class="success-msg" id="successMsg">✓ Thank you! Your message has been sent. We'll be in touch soon.</div>
+        <div class="error-msg" id="errorMsg">Something went wrong sending your message. Please try again or email us directly.</div>
+      </form>
+    </div>
+
+    <!-- Image -->
+    <div class="contact-image">
+      <img src="images/bawal_corak 8.jpg" alt="Drapee Bawal">
+    </div>
+
+  </div>
+
+  <!-- STOCKISTS -->
+    <section class="stockists">
+    <h2 class="stockists-title">Stockists</h2>
+    <div class="stores-grid">
+      <div class="store-card">
+        <div class="store-name">DRAPEÉ Sunway Pyramid</div>
+        <div class="store-address">
+         Lot F1.23, Fashion Avenue, Sunway Pyramid, Persiaran Lagoon, Bandar Sunway,47500 Petaling Jaya, Selangor<br/>
+          Tel: 03-5621 4488
+        </div>
+      </div>
+      <div class="store-card">
+        <div class="store-name">DRAPEÉ Pall Mall Seremban</div>
+        <div class="store-address">
+         Lot G-12, Ground Floor, Pall Mall Seremban, Jalan Dato' Sheikh Ahmad, 70000 Seremban, Negeri Sembilan<br/>
+          Tel: 06-761 3384
+        </div>
+      </div>
+      <div class="store-card">
+        <div class="store-name">DRAPEÉ Dataran Pahlawan Melaka</div>
+        <div class="store-address">
+          Lot 2-15, Level 2, Dataran Pahlawan Megamall, Jalan Merdeka, Bandar Hilir, 75000 Melaka <br/>
+          Tel: 06-283 5590
+        </div>
+      </div>
+      <div class="store-card">
+        <div class="store-name">DRAPEÉ Suria Sabah, Kota Kinabalu</div>
+        <div class="store-address">
+          Lot L1-19, Level 1, Suria Sabah Shopping Mall, 1 Jalan Tun Fuad Stephens, 88000 Kota Kinabalu, Sabah<br/>
+          Tel: 03-246 7190
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">/DRAPEÉ</div>
+        <p class="footer-desc">A Collection Crafted for Every Chapter of Your Story</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html" target="_blank">Home</a></li>
+          <li><a href="about.html" target="_blank">About Us</a></li>
+          <li><a href="hijab_catalog.html" target="_blank">Shop</a></li>
+          <li><a href="contact.html" target="_self">Contact</a></li>
+        </ul>
+        <br>
+        <h4>Social Media</h4>
+         <ul>
+          <li><a href="https://www.instagram.com/drapee.hijab/" target="_blank">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@drapee.hijab" target="_blank">TikTok</a></li>
+          <li><a href="mailto:drapeehijab@gmail.com">E-mail</a></li>
+        </ul>
+      </div>
+    
+     <div class="footer-map">
+        <h4>Find Us</h4>
+        <div class="footer-map-frame">
+          <img src="images/malaysia-map_new.jpg" usemap="#footer-location-map" alt="Map showing DRAPEÉ's location" sizes="100%">
+          <map name="footer-location-map">
+            <area target="_blank" alt="Drapee Hijab Store in Sunway Pyramid" title="Drapee Hijab Store in Sunway Pyramid" href="https://www.sunwaypyramid.com/" coords="113,209,122,212,132,213,145,213,145,222,149,236,156,240,149,248,134,251,127,240,120,232,112,217" shape="poly">
+          </map>
+        </div>
+        <p>--Click on Selangor--</p><p class="footer-map-caption">Visit us at <a href="https://www.sunwaypyramid.com/" target="_blank">Sunway Pyramid</a>, Selangor</p>
+      </div>
+    </div>
+  
+
+     <div class="footer-bottom">
+      <span>© 2025 /DRAPEÉ. All rights reserved.</span>
+      <span>Privacy · Terms</span>
+    </div>
+
+    <!-- SITE META / ASSIGNMENT DISCLAIMER -->
+    <div class="footer-meta">
+      <strong>Created:</strong> 11 September 2025 &nbsp;|&nbsp; <strong>Last updated:</strong><span id='last-updated'></span><br/>
+      Disclaimer: this website's layout and design are used purely as a learning/template reference, adapted with permission-style acknowledgement from the visual style of Hanami, Alhumaira, TopHijab, Dreamyza and Tudungpeople. All product names, photos and brand marks belong to their respective owners.
+    </div>
+  </footer>
+
+
+   <script src="auth.js"></script>
+    <script>
+    (function () {
+      var modified = new Date(document.lastModified);
+      var formatted = modified.toLocaleDateString('en-GB', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      });
+      document.getElementById('last-updated').textContent = formatted;
+    })();
+  </script>
+   
+
+  <script>
+    function handleSubmit() {
+      const fname = document.getElementById('fname').value.trim();
+      const lname = document.getElementById('lname').value.trim();
+      const email = document.getElementById('email').value.trim();
+
+      if (!fname || !lname || !email) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+      if (!email.includes('@')) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      // Show success message
+      document.getElementById('successMsg').style.display = 'block';
+
+      // Clear form
+      document.getElementById('fname').value = '';
+      document.getElementById('lname').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('message').value = '';
+    }
+  </script>
+
+</body>
+</html>

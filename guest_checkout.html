@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+    <title>/DRAPEÉ - Checkout</title>
+    <style>
+         :root {
+        --primary-bg: #ece6e2;
+        --card-bg: #ffffff;
+        --text-color: #2c2c2c;
+        --text-muted: #7c7672;
+        --border-color: #dbd5d1;
+         }
+
+        .topbar-announce {
+            background: #bb8387;
+            color: #f5ece6;
+            text-align: center;
+            padding: 9px 20px;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+
+        header {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 16px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--text-color);
+            text-decoration: none;
+            text-align: center;
+            display: block;
+        }
+        .nav-tagline {
+            font-size: 9px;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 3px;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+        }
+        header > nav:last-of-type { justify-content: flex-end; }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        nav a.active { color: red; }
+
+
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Helvetica Neue', Arial, sans-serif; }
+    body { background-color: var(--primary-bg); color: var(--text-color); }
+    .container { max-width: 1100px; margin: 0 auto; } /* Maksimum lebar kontena dikecilkan dari 1300px ke 1100px */
+
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; }
+    .logo { font-size: 20px; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; } /* Mengecilkan logo */
+    nav a { text-decoration: none; color: var(--text-color); font-size: 11px; font-weight: bold; margin-left: 15px; text-transform: uppercase; letter-spacing: 1px; }
+    .page-title { text-align: center; font-size: 24px; font-weight: bold; margin-bottom: 25px; } /* Mengecilkan saiz tajuk utama */
+
+    /* SUSUNAN GRID LEBIH PADAT */
+    .checkout-layout { 
+        display: grid; 
+        grid-template-columns: 60% 40%; 
+        gap: 20px; /* Jarak antara lajur kiri dan kanan dirapatkan */
+        align-items: start; 
+    }
+
+    .checkout-forms-column {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .checkout-summary-column {
+        position: sticky;
+        top: 20px;
+    }
+
+    /* KOTAK PANEL YANG LEBIH NIPIS & PADAT */
+    .panel { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 4px; margin-bottom: 15px; overflow: hidden; } /* Jarak antara panel dikurangkan */
+    .panel-head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--border-color); cursor: pointer; } /* Padding atas-bawah dikurangkan */
+    .step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--text-color); color: #fff; font-size: 11px; font-weight: bold; display: flex; align-items: center; justify-content: center; flex: none; } /* Bulatan nombor dikecilkan */
+    .panel-head h2 { font-size: 14px; font-weight: bold; } /* Teks tajuk panel dikecilkan */
+    .panel-body { padding: 14px 18px 18px; } /* Ruang padding borang dikurangkan dari 22px ke 14px */
+
+    .accordion-panel .panel-body { display: none; }
+    .accordion-panel.active .panel-body { display: block; }
+
+    /* PILIHAN RADIO BUTTON */
+    .radio-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border-color); font-size: 13px; cursor: pointer; } /* Jarak baris pilihan dirapatkan */
+    .radio-row:last-child { border-bottom: none; }
+    .radio-row input { width: 14px; height: 14px; accent-color: var(--text-color); cursor: pointer; } /* Saiz kotak input radio dikecilkan */
+
+    /* INPUT BORANG LEBIH NIPIS */
+    .field-label { font-size: 12px; font-weight: bold; margin-bottom: 6px; display: block; }
+    .field-input { width: 100%; padding: 10px 12px; font-size: 12px; border: 1px solid var(--border-color); border-radius: 4px; margin-bottom: 12px; outline: none; } /* Ketinggian input kotak dikurangkan */
+    
+    /* BUTANG YANG LEBIH KEMAS */
+    .btn-save, .btn-place-order { width: 100%; background: #000; color: #fff; border: none; padding: 12px; font-size: 12px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; border-radius: 4px; margin-top: 12px; } /* Ketinggian butang dipadatkan */
+    .btn-save:hover, .btn-place-order:hover { background: #222; }
+
+    /* SEKSYEN CART ITEMS KANAN (DIKECILKAN SAIS) */
+    .cart-side-title { font-size: 14px; font-weight: bold; margin-bottom: 12px; text-transform: uppercase; }
+    .cart-line { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+    .cart-line:last-child { border-bottom: none; }
+    .cart-line-thumb { width: 55px; aspect-ratio: 4/5; border-radius: 4px; overflow: hidden; background: #f2eeeb; flex: none; } /* Kotak imej produk dikecilkan dari 78px ke 55px */
+    .cart-line-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cart-line-info { flex: 1; }
+    .cart-line-name { font-size: 11px; font-weight: bold; margin-bottom: 4px; text-transform: uppercase; line-height: 1.3; } /* Nama produk dikecilkan */
+    
+    /* BARISAN PENGIRAAN HARGA */
+    .sum-row { display: flex; justify-content: space-between; padding: 10px 0; font-size: 12px; color: var(--text-muted); } /* Jarak barisan subtotal dikecilkan */
+    .sum-row.total { font-size: 14px; font-weight: bold; color: var(--text-color); border-top: 1px solid var(--text-color); } /* Jumlah akhir dikecilkan dari 16px ke 14px */
+
+    @media (max-width: 991px) { 
+        .checkout-layout { grid-template-columns: 1fr; } 
+        .checkout-summary-column { position: static; }
+    }
+
+</style>
+
+</head>
+<body>
+
+      <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-icons">
+      <a href="https://www.instagram.com/drapee.hijab" target="_blank">
+       <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-instagram " viewBox="0 0 18 18">
+      <path fill="currentColor" d="M8.77 1.58c2.34 0 2.62.01 3.54.05.86.04 1.32.18 1.63.3.41.17.7.35 1.01.66.3.3.5.6.65 1 .12.32.27.78.3 1.64.05.92.06 1.2.06 3.54s-.01 2.62-.05 3.54a4.79 4.79 0 01-.3 1.63c-.17.41-.35.7-.66 1.01-.3.3-.6.5-1.01.66-.31.12-.77.26-1.63.3-.92.04-1.2.05-3.54.05s-2.62 0-3.55-.05a4.79 4.79 0 01-1.62-.3c-.42-.16-.7-.35-1.01-.66-.31-.3-.5-.6-.66-1a4.87 4.87 0 01-.3-1.64c-.04-.92-.05-1.2-.05-3.54s0-2.62.05-3.54c.04-.86.18-1.32.3-1.63.16-.41.35-.7.66-1.01.3-.3.6-.5 1-.65.32-.12.78-.27 1.63-.3.93-.05 1.2-.06 3.55-.06zm0-1.58C6.39 0 6.09.01 5.15.05c-.93.04-1.57.2-2.13.4-.57.23-1.06.54-1.55 1.02C1 1.96.7 2.45.46 3.02c-.22.56-.37 1.2-.4 2.13C0 6.1 0 6.4 0 8.77s.01 2.68.05 3.61c.04.94.2 1.57.4 2.13.23.58.54 1.07 1.02 1.56.49.48.98.78 1.55 1.01.56.22 1.2.37 2.13.4.94.05 1.24.06 3.62.06 2.39 0 2.68-.01 3.62-.05.93-.04 1.57-.2 2.13-.41a4.27 4.27 0 001.55-1.01c.49-.49.79-.98 1.01-1.56.22-.55.37-1.19.41-2.13.04-.93.05-1.23.05-3.61 0-2.39 0-2.68-.05-3.62a6.47 6.47 0 00-.4-2.13 4.27 4.27 0 00-1.02-1.55A4.35 4.35 0 0014.52.46a6.43 6.43 0 00-2.13-.41A69 69 0 008.77 0z">
+      </path>
+      <path fill="currentColor" d="M8.8 4a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 7.43a2.92 2.92 0 110-5.85 2.92 2.92 0 010 5.85zM13.43 5a1.05 1.05 0 100-2.1 1.05 1.05 0 000 2.1z">
+      </path>
+      </svg>
+      </a>
+      <a href="https://www.tiktok.com/@drapee.hijab/" target="_blank">
+      <svg aria-hidden="true" focusable="false" role="presentation" class="icon icon-tiktok " width="16" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8.02 0H11s-.17 3.82 4.13 4.1v2.95s-2.3.14-4.13-1.26l.03 6.1a5.52 5.52 0 11-5.51-5.52h.77V9.4a2.5 2.5 0 101.76 2.4L8.02 0z" fill="currentColor">
+      </path>
+      </svg>
+      </a>
+      <a href="mailto:drapeehijab@gmail.com">
+      <svg xmlns="http://www.w3.org/2000/svg" width="800px" height="800px" viewBox="0 0 24 24" fill="none">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M3.75 5.25L3 6V18L3.75 18.75H20.25L21 18V6L20.25 5.25H3.75ZM4.5 7.6955V17.25H19.5V7.69525L11.9999 14.5136L4.5 7.6955ZM18.3099 6.75H5.68986L11.9999 12.4864L18.3099 6.75Z" fill="#080341"/>
+      </svg>
+      </a>
+    </div>
+    <div class="topbar-center">Shipping In Malaysia</div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-left">
+      <a href="index.html">Home</a>
+      <a href="hijab_catalog.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-center">
+      <a href="index.html" class="nav-brand-wrap">
+        <img src="images/drapee-lockup.png" alt="DRAPEÉ" class="nav-brand-logo">
+      </a>
+      <div class="nav-tagline">Handmade Designer Drape</div>
+    </div>
+    <div class="nav-right">
+      <span id="navAuthSlot"></span>
+
+      <a href="guest_checkout.html">
+      <button class="icon-btn cart-icon" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge">0</span>
+      </button>
+      </a>
+    </div>
+  </nav>
+
+  <div class="container">
+    
+    <!-- TAJUK UTAMA DI ATAS & TENGAH (DILUAR DARI GRID LAYOUT) -->
+    <h1 class="page-title" style="text-align: center; font-size: 24px; font-weight: bold; margin-top: 25px; margin-bottom: 25px; letter-spacing: 1px; width: 100%;">Guest Checkout</h1>
+
+    <!-- INDUK GRID LAYOUT DUA LAJUR -->
+    <div class="checkout-layout">
+        
+        <!-- LAJUR KIRI: Membawa semua borang Steps pengisian (60% LEBAR) -->
+        <div class="checkout-forms-column">
+            
+            <!-- STEP 1 -->
+            <div class="panel">
+                <div class="panel-head">
+                    <span class="step-num">1</span>
+                    <h2>Proceed Guest Checkout or Login</h2>
+                </div>
+                <div class="panel-body" style="padding-top:6px; padding-bottom:6px;">
+                    <label class="radio-row">
+                        <input type="radio" name="checkoutMode" value="returning" onchange="setCheckoutMode('returning')">
+                        Returning Customer
+                    </label>
+                    <label class="radio-row">
+                        <input type="radio" name="checkoutMode" value="guest" checked onchange="setCheckoutMode('guest')">
+                        Guest Checkout
+                    </label>
+                </div>
+            </div>
+
+            <!-- STEP 2 (GUEST FORM) -->
+            <div class="panel accordion-panel active" id="guestFormPanel">
+                <div class="panel-head" onclick="toggleAccordion('guestFormPanel')">
+                    <span class="step-num">2</span>
+                    <h2>Contact Information</h2>
+                </div>
+                <div class="panel-body">
+                    <form id="guestCheckoutForm" onsubmit="return submitGuestCheckout(event)">
+                        <label class="field-label">First name *</label>
+                        <input class="field-input" type="text" id="firstName" required>
+                        <label class="field-label">Last name *</label>
+                        <input class="field-input" type="text" id="lastName" required>
+                        <label class="field-label">E-Mail Address *</label>
+                        <input class="field-input" type="email" id="emailAddress" required>
+                        <label class="field-label">Contact Number *</label>
+                        <input class="field-input" type="tel" id="contactNumber" required>
+                        <button class="btn-save" type="submit">Save & Continue</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- STEP 2 (LOGIN FORM) -->
+            <div class="panel accordion-panel" id="loginFormPanel" style="display:none;">
+                <div class="panel-head" onclick="toggleAccordion('loginFormPanel')">
+                    <span class="step-num">2</span>
+                    <h2>Login to Your Account</h2>
+                </div>
+                <div class="panel-body">
+                    <label class="field-label">E-Mail Address *</label>
+                    <input class="field-input" type="email" id="loginEmail">
+                    <label class="field-label">Password *</label>
+                    <input class="field-input" type="password" id="loginPassword">
+                    <button class="btn-save" type="button" onclick="alert('Login integration pending.')">Log In</button>
+                </div>
+            </div>
+
+            <!-- STEP 3: SHIPPING -->
+            <div class="panel accordion-panel" id="panelStep3">
+                <div class="panel-head" onclick="toggleAccordion('panelStep3')">
+                    <span class="step-num">3</span>
+                    <h2>Shipping Method</h2>
+                </div>
+                <div class="panel-body">
+                    <label class="radio-row">
+                        <input type="radio" name="shippingMethod" value="10.00" checked onchange="calculateGrandTotal()">
+                        Standard Shipping (West Malaysia) - RM 10.00
+                    </label>
+                    <label class="radio-row">
+                        <input type="radio" name="shippingMethod" value="15.00" onchange="calculateGrandTotal()">
+                        Express Shipping (East Malaysia) - RM 15.00
+                    </label>
+                </div>
+            </div>
+
+            <!-- STEP 4: PAYMENT METHOD + PLACE ORDER -->
+            <div class="panel accordion-panel" id="panelStep4">
+                <div class="panel-head" onclick="toggleAccordion('panelStep4')">
+                    <span class="step-num">4</span>
+                    <h2>Payment Method</h2>
+                </div>
+                <div class="panel-body">
+                    <label class="radio-row">
+                        <input type="radio" name="paymentMethod" value="fpx" checked>
+                        Online Banking (FPX)
+                    </label>
+                    <label class="radio-row">
+                        <input type="radio" name="paymentMethod" value="card">
+                        Credit / Debit Card
+                    </label>
+                    
+                    <button class="btn-place-order" type="button" onclick="executePlaceOrder()">Place Order Now</button>
+                </div>
+            </div>
+        </div> <!-- Penutup bagi .checkout-forms-column (Lajur Kiri) -->
+
+        <!-- LAJUR KANAN: Kotak Ringkasan Cart Items (STATIK / STICKY) -->
+        <div class="checkout-summary-column" style="position: sticky; top: 30px; z-index: 10;">
+            <div class="panel" style="margin-bottom: 0;">
+                <div class="panel-body" style="padding: 16px 20px 20px;">
+                    <p class="cart-side-title" style="font-size: 14px; font-weight: bold; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;">Cart Items</p>
+                    
+                    <div id="checkoutCartList"></div>
+                    
+                    <div id="checkoutSubTotalRow" class="sum-row" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 12px; color: var(--text-muted, #7c7672);">
+                        <span>Sub-Total</span>
+                        <span id="checkoutSubTotal" style="font-weight: bold; color: var(--text-color, #2c2c2c);">RM 0.00</span>
+                    </div>
+                    
+                    <div id="checkoutDeliveryRow" class="sum-row" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 12px; color: var(--text-muted, #7c7672); border-top: 1px solid var(--border-color, #dbd5d1);">
+                        <span>Delivery</span>
+                        <span id="checkoutDeliveryFee" style="font-weight: bold; color: var(--text-color, #2c2c2c);">RM 0.00</span>
+                    </div>
+                    
+                    <div class="sum-row total" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 14px; font-weight: bold; color: var(--text-color, #2c2c2c); border-top: 1px solid var(--border-color, #dbd5d1);">
+                        <span>(Rounded) Total Pay</span>
+                        <span id="checkoutRoundedTotal">RM 0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div> 
+</div> 
+
+          <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">/DRAPEÉ</div>
+        <p class="footer-desc">A Collection Crafted for Every Chapter of Your Story</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html" target="_blank">Home</a></li>
+          <li><a href="about.html" target="_blank">About Us</a></li>
+          <li><a href="hijab_catalog.html" target="_blank">Shop</a></li>
+          <li><a href="contact.html" target="_blank">Contact</a></li>
+        </ul>
+        <br>
+        <h4>Social Media</h4>
+         <ul>
+          <li><a href="https://www.instagram.com/drapee.hijab/" target="_blank">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@drapee.hijab" target="_blank">TikTok</a></li>
+          <li><a href="mailto:drapeehijab@gmail.com">E-mail</a></li>
+        </ul>
+      </div>
+      
+     <div class="footer-map">
+        <h4>Find Us</h4>
+        <div class="footer-map-frame">
+          <img src="images/malaysia-map_new.jpg" usemap="#footer-location-map" alt="Map showing DRAPEÉ's location" sizes="100%">
+          <map name="footer-location-map">
+            <area target="_blank" alt="Drapee Hijab Store in Sunway Pyramid" title="Drapee Hijab Store in Sunway Pyramid" href="https://www.sunwaypyramid.com/" coords="113,209,122,212,132,213,145,213,145,222,149,236,156,240,149,248,134,251,127,240,120,232,112,217" shape="poly">
+          </map>
+        </div>
+        <p>--Click on Selangor--</p><p class="footer-map-caption">Visit us at <a href="https://www.sunwaypyramid.com/" target="_blank">Sunway Pyramid</a>, Selangor</p>
+      </div>
+    </div>
+
+        <div style="display:flex; justify-content:space-between; max-width:1300px; margin:0 auto; border-top:1px solid rgba(248,241,234,0.25); padding:18px 20px; font-size:11px; color:rgba(248,241,234,0.75);">
+            <span>© 2026 DRAPEÉ HIJAB. All rights reserved.</span>
+            <span>Privacy · Terms</span>
+        </div>
+
+        <!-- SITE META / ASSIGNMENT DISCLAIMER -->
+        <div style="background:#fff; color:#7c6b66; font-size:11px; text-align:center; padding:16px 24px; line-height:1.7;">
+            <strong style="color:#121212;">Created:</strong> 11 September 2025 &nbsp;|&nbsp; <strong style="color:#121212;">Last updated:</strong> <span id="last-updated-order"></span><br/>
+            Disclaimer: this website's layout and design are used purely as a learning/template reference, adapted with permission-style acknowledgement from the visual style of Hanami, Alhumaira, TopHijab, Dreamyza and Tudungpeople. All product names, photos and brand marks belong to their respective owners.
+        </div>
+    </footer>
+
+</body>
+
+<script src="auth.js"></script>
+<!-- JAVASCRIPT LOGIC WORKFLOW -->
+<script>
+    const CART_KEY = 'drapeeCartItems';
+    let isStep2Saved = false; 
+
+    function getCart() {
+        return JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+    }
+
+    function formatRM(value) {
+        return 'RM ' + value.toFixed(2);
+    }
+
+    function roundToNearestFiveSen(value) {
+        return Math.round(value * 20) / 20;
+    }
+
+    function toggleAccordion(panelId) {
+        const targetPanel = document.getElementById(panelId);
+        const isActive = targetPanel.classList.contains('active');
+        
+        document.querySelectorAll('.accordion-panel').forEach(p => p.classList.remove('active'));
+        
+        if (!isActive) {
+            targetPanel.classList.add('active');
+        }
+    }
+
+    function setCheckoutMode(mode) {
+        const guestPanel = document.getElementById('guestFormPanel');
+        const loginPanel = document.getElementById('loginFormPanel');
+        
+        if (mode === 'guest') {
+            guestPanel.style.display = 'block';
+            loginPanel.style.display = 'none';
+        } else {
+            guestPanel.style.display = 'none';
+            loginPanel.style.display = 'block';
+        }
+    }
+
+    function submitGuestCheckout(e) {
+        e.preventDefault(); 
+        
+        const firstName = document.getElementById('firstName').value.trim();
+        const lastName = document.getElementById('lastName').value.trim();
+        const email = document.getElementById('emailAddress').value.trim();
+        const contact = document.getElementById('contactNumber').value.trim();
+
+        const guestInfo = { firstName, lastName, email, contactNumber: contact };
+        localStorage.setItem('drapeeGuestInfo', JSON.stringify(guestInfo));
+        
+        isStep2Saved = true; 
+
+        document.getElementById('guestFormPanel').classList.remove('active');
+        document.getElementById('panelStep3').classList.add('active');
+        document.getElementById('panelStep3').scrollIntoView({ behavior: 'smooth' });
+
+        return false;
+    }
+
+    function renderCheckoutCart() {
+        const cart = getCart();
+        const listEl = document.getElementById('checkoutCartList');
+        listEl.innerHTML = '';
+
+        if (cart.length === 0) {
+            listEl.innerHTML = '<p class="empty-cart-note">Your bag is empty. <a href="hijab_catalog.html">Go back to shop</a>.</p>';
+            calculateGrandTotal();
+            return;
+        }
+
+        cart.forEach((item, index) => {
+            const lineTotal = item.priceNew * item.qty;
+            const line = document.createElement('div');
+            line.className = 'cart-line';
+            line.innerHTML = `
+                <div class="cart-line-thumb"><img src="${item.image}" alt="${item.title}" onerror="this.onerror=null; this.src='https://placehold.co';"></div>
+                <div class="cart-line-info">
+                    <p class="cart-line-name">${item.title}</p>
+                    <p class="cart-line-meta">Qty: ${item.qty}</p>
+                    <p class="cart-line-meta">Unit Price: ${formatRM(item.priceNew)}</p>
+                    <button type="button" onclick="removeCartItem(${index})" style="background:none; border:none; color:#c0392b; font-size:11px; cursor:pointer; padding:0; margin-top:5px; text-decoration:underline;">Remove</button>
+                </div>
+                <div class="cart-line-price">${formatRM(lineTotal)}</div>
+            `;
+            listEl.appendChild(line);
+        });
+
+        calculateGrandTotal();
+    }
+
+    function removeCartItem(index) {
+        const cart = getCart();
+        cart.splice(index, 1);
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        drapeeRenderCartBadge();
+        renderCheckoutCart();
+    }
+
+    function calculateGrandTotal() {
+        const cart = getCart();
+        let subTotal = 0;
+        
+        cart.forEach(item => {
+            subTotal += (item.priceNew * item.qty);
+        });
+
+        const shippingRadio = document.querySelector('input[name="shippingMethod"]:checked');
+        const shippingFee = shippingRadio ? parseFloat(shippingRadio.value) : 0.00;
+        const totalBeforeRounding = subTotal + shippingFee;
+
+        document.getElementById('checkoutSubTotal').innerText = formatRM(subTotal);
+        document.getElementById('checkoutDeliveryFee').innerText = formatRM(shippingFee);
+        document.getElementById('checkoutRoundedTotal').innerText = formatRM(roundToNearestFiveSen(totalBeforeRounding));
+    }
+
+        function executePlaceOrder() {
+        const cart = getCart();
+        if (cart.length === 0) {
+            alert('Your bag is empty. Please add items to your cart first.');
+            return;
+        }
+
+        const currentMode = document.querySelector('input[name="checkoutMode"]:checked').value;
+        if (currentMode === 'guest' && !isStep2Saved) {
+            alert('Please complete and click "Save & Continue" in Step 2: Contact Information first.');
+            toggleAccordion('guestFormPanel');
+            return;
+        }
+
+        const selectedPayment = document.querySelector('input[name="paymentMethod"]:checked').value;
+        const grandTotalText = document.getElementById('checkoutRoundedTotal').innerText;
+
+        // 1. Simpan data cart dan total ke localStorage untuk dipaparkan di halaman ringkasan resit nanti
+        localStorage.setItem('lastPurchasedCart', JSON.stringify(cart));
+        localStorage.setItem('lastPurchasedTotal', grandTotalText);
+
+        // 2. Kosongkan beg troli utama kerana pembelian telah diproses
+        localStorage.removeItem(CART_KEY);
+        drapeeRenderCartBadge();
+        
+        // 3. Alihkan pengguna secara automatik ke halaman Thank You Order Summary
+        window.location.href = "drapee_thank you_order.html"; 
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        document.getElementById('guestFormPanel').classList.add('active');
+        renderCheckoutCart();
+    });
+
+</script>
+</body>
+</html>
+
